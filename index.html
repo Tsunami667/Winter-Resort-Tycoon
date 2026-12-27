@@ -134,8 +134,8 @@ nav button[aria-expanded=true]{background:var(--amber);color:#1c1303}
   <div class="speed" role="group" aria-label="Vitesse du jeu">
     <button id="sp0" data-speed="0" aria-label="Pause"><svg class="i"><use href="#i-pause"/></svg></button>
     <button id="sp1" data-speed="1" aria-label="Vitesse normale">x1</button>
-    <button id="sp2" data-speed="2" aria-label="Vitesse double">x2</button>
-    <button id="sp3" data-speed="3" aria-label="Vitesse triple">x3</button>
+    <button id="sp2" data-speed="2" aria-label="Vitesse rapide">x2</button>
+    <button id="sp3" data-speed="3" aria-label="Vitesse maximale">x3</button>
   </div>
   <div class="info">
     <span title="Skieurs présents"><svg class="i"><use href="#i-man"/></svg><span id="count">0</span></span>
@@ -204,8 +204,9 @@ const WX = {
   snow: { name: 'Chute de neige', icon: 'snow', t: [-7, -2],   snow: .7,  draw: .95 },
   cold: { name: 'Grand froid',    icon: 'cold', t: [-17, -11], snow: .12,  draw: .85 },
   thaw: { name: 'Redoux',         icon: 'melt', t: [5, 9],     snow: -.62, draw: .9 } };
-const OPEN = 8, CLOSE = 20, DAY_H = CLOSE - OPEN, H_PER_S = DAY_H / 100;  // une journée = 100 s en x1
-const NIGHT = 4;                                         // durée de la nuit en secondes réelles
+const OPEN = 8, CLOSE = 20, DAY_H = CLOSE - OPEN, H_PER_S = DAY_H / 100;  // une journée = 100 s simulées
+const SPEEDS = [0, 2, 3, 4];                             // secondes simulées par seconde réelle : pause, x1, x2 (1,5 fois x1), x3 (2 fois x1)
+const NIGHT = 4;                                         // durée de la nuit en secondes réelles à la vitesse x1
 const SAVE_KEY = 'alpine-tycoon-v1', MAX_AGENTS = 170;
 
 /* ============ 2. ÉTAT & SAUVEGARDE ============ */
@@ -418,7 +419,7 @@ function nextWeather() {
 }
 function step(dt) {
   if (night > 0) {                                       // courte transition de nuit
-    const b = night, end = .6; night -= dt / Math.max(1, speed);      // durée réelle constante, même en x3
+    const b = night, end = .6; night -= dt / SPEEDS[1];             // 4 s en x1, 2,7 s en x2, 2 s en x3
     if (night < NIGHT - .5 && agents.length) { agents = []; lifts.forEach(l => l.q = []); }
     G.cond = lerp(condFrom, G.lv.groom ? 100 : Math.min(100, condFrom + 25), groomT());
     if (b > end && night <= end) newDay(); return;
@@ -448,7 +449,7 @@ function step(dt) {
     if ((L.clock / T.every | 0) > n0) {
       const boarding = [];
       for (let i = 0; i < Math.min(T.cap, L.q.length); i++) if (L.q[i].near) boarding.push(L.q[i]);
-      boarding.forEach((a, j) => { a.st = 'ride'; a.t = (L.clock % T.every) / T.dur; a.seat = j; a.grp = boarding.length; });
+      boarding.forEach((a, j) => { a.st = 'ride'; a.t = (L.clock % T.every) / T.dur; a.seat = j; a.grp = boarding.length; a.bt = 1; a.ou = a.u - LINES[l].a[0]; a.ov = a.v - LINES[l].a[1]; });   // bt : glisse de la file jusqu'au siège
       if (boarding.length) L.q = L.q.filter(a => a.st === 'queue');
     }
     if (L.q.length > T.limit) over = Math.max(over, L.q.length / T.limit);
@@ -478,7 +479,8 @@ function step(dt) {
     else if (a.st === 'pause' || a.st === 'inside') { a.t -= dt; a.moving = false; if (a.t <= 0) ARRIVE[a.then](a); }
     else if (a.st === 'ride') {
       const T = SP[a.lift], L = LINES[a.lift]; a.t += dt / T.dur; a.mad = 0;
-      a.u = lerp(L.a[0], L.b[0], a.t); a.v = lerp(L.a[1], L.b[1], a.t);
+      a.bt = Math.max(0, (a.bt || 0) - dt / .9); const o = a.bt * a.bt * (3 - 2 * a.bt);
+      a.u = lerp(L.a[0], L.b[0], a.t) + o * (a.ou || 0); a.v = lerp(L.a[1], L.b[1], a.t) + o * (a.ov || 0);
       if (a.t >= 1) { a.u = L.b[0]; a.v = L.b[1]; a.lift ? atTop(a) : atMid(a); }
     }
     else if (a.st === 'ski') {
@@ -918,6 +920,7 @@ function drawLift(c, l) {
   const G3 = [];
   for (const a of agents) if (a.st === 'ride' && a.lift === l) {
     const [x, y] = liftPt(l, a.t);
+    if (a.bt) { skier(c, X(a.u), Y(a.v) - (lv === 1 ? 0 : (h - 18 * S) * (1 - a.bt)), a, { stride: Math.sin(clock * 11 + a.ph) * 1.2, dir: l ? -1 : 1 }); continue; }
     if (lv === 1) { c.strokeStyle = '#475569'; c.lineWidth = .9 * S; c.beginPath(); c.moveTo(x, y - h + 6 * S); c.lineTo(x - S, y - 5 * S); c.stroke(); skier(c, x, y, a, { dir: -1, slope: .5, lean: .12 }); }
     else if (lv === 2) skier(c, x + (a.seat - (a.grp - 1) / 2) * 4.6 * S, y - h + 18 * S, a, { sit: 1, dir: -1 });
     else G3.push([a, x, y]);
@@ -958,7 +961,7 @@ let flakeN = 0;
 const SKY = { sun: ['#BAE6FD', '#E0F2FE'], snow: ['#B9D2E4', '#E6F0F7'], cold: ['#A5D8FA', '#E8F6FF'], thaw: ['#BFE0F0', '#FBEFD9'] }, sky = [186, 230, 253, 224, 242, 254];
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 function draw(dt) {                                      // dt en secondes réelles
-  const run = speed ? dt : 0; clock += run;
+  const run = dt * SPEEDS[speed] / SPEEDS[1]; clock += run;   // les animations suivent la vitesse choisie
   if (V.iB !== V.tB || V.iL !== V.tL) { for (const [i, t] of [['iB', 'tB'], ['iL', 'tL']]) { V[i] = lerp(V[i], V[t], 1 - Math.exp(-dt * 16)); if (Math.abs(V[i] - V[t]) < 1) V[i] = V[t]; } layout(); }
   const fk = V.W + 'x' + V.H + V.dpr; if (fk !== farKey) { farKey = fk; drawFar(); drawFarNight(); }
   const bk = [fk, V.iB, V.iL, G.snow / 2 | 0, G.cond / 8 | 0, tier(0), tier(1), svcTier(G.lv.food), svcTier(G.lv.shop), G.lv.guns > 0, Object.keys(PISTES).map(k => G.lv[k] > 0)].join(); if (bk !== bgKey) { bgKey = bk; drawBg(); }
@@ -1003,16 +1006,19 @@ function draw(dt) {                                      // dt en secondes réel
   for (let i = 0; i < Math.round(flakeN); i++) { const f = FLAKES[i]; if (!calm) { f.y += run * .075 * f.z; f.x += run * (.008 + Math.sin(clock + f.p) * .012); if (f.y > 1) f.y = 0; if (f.x > 1) f.x = 0; if (f.x < 0) f.x = 1; } c.beginPath(); c.arc(f.x * V.W, f.y * V.H, 2.3 * f.z * Math.sqrt(V.S), 0, 7); c.fill(); c.stroke(); }
   // Textes flottants
   c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.font = `800 ${Math.max(13, 13 * V.S)}px system-ui,sans-serif`;
-  for (const f of floats) { f.t += run / 1.5; const x = clamp(X(f.u), 24, V.W - 24), y = Y(f.v) - f.t * 30 * V.S; c.globalAlpha = clamp((1 - f.t) * 2.5, 0, 1); c.lineWidth = 3.5; c.strokeStyle = '#0F172A'; c.strokeText(f.s, x, y); c.fillStyle = f.c === '#F59E0B' ? '#FCD34D' : f.c; c.fillText(f.s, x, y); }
+  for (const f of floats) { f.t += (speed ? dt : 0) / 1.5; const x = clamp(X(f.u), 24, V.W - 24), y = Y(f.v) - f.t * 30 * V.S; c.globalAlpha = clamp((1 - f.t) * 2.5, 0, 1); c.lineWidth = 3.5; c.strokeStyle = '#0F172A'; c.strokeText(f.s, x, y); c.fillStyle = f.c === '#F59E0B' ? '#FCD34D' : f.c; c.fillText(f.s, x, y); }
   c.globalAlpha = 1; floats = floats.filter(f => f.t < 1);
   if (G.hour > 17.5) { c.fillStyle = `rgba(234,110,50,${clamp((G.hour - 17.5) / 2.5, 0, 1) * .17 * (1 - nf)})`; c.fillRect(0, 0, V.W, V.H); }
 }
 
 /* ============ 8. BOUCLE ============ */
 let last = 0, uiT = 0;
+function advance(dt) {                                   // petits pas fixes : même simulation à toutes les vitesses
+  let sim = dt * SPEEDS[speed]; while (sim > 1e-6) { const s = Math.min(.05, sim); step(s); sim -= s; }
+}
 function frame(now) {
   const dt = Math.min(.1, (now - last) / 1000 || 0); last = now;
-  let sim = dt * speed; while (sim > 0) { const s = Math.min(.05, sim); step(s); sim -= s; }
+  advance(dt);
   draw(dt);
   if ((uiT += dt) > .25) { uiT = 0; refresh(); }
   if ((saveT += dt) > 5) { saveT = 0; save(); }
