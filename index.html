@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Alpine Tycoon</title>
-<meta name="claude:search" content="Alpine Tycoon est un jeu de gestion de station de ski en 2D vue de côté, jouable sur téléphone et ordinateur. On construit des remontées mécaniques, des pistes, un chalet, un magasin et des canons à neige pendant que de petits skieurs font la queue, montent et slaloment en temps réel. Ski resort tycoon, simulation, idle management game.">
+<meta name="claude:search" content="Alpine Tycoon est un jeu de gestion de station de ski en 2D vue de côté, jouable sur téléphone et ordinateur. On construit des remontées mécaniques, des pistes, un chalet, un magasin et des canons à neige que l'on améliore à l'infini, on enchaîne missions et événements puis on relance une saison pour gagner des étoiles, pendant que de petits skieurs font la queue, montent et slaloment en temps réel. Ski resort tycoon, simulation, idle management game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
 <style>
@@ -17,19 +17,28 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 
-header{background:var(--glass);padding:calc(6px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;z-index:3}
-#money{font-size:24px;font-weight:800;line-height:1.1;color:#FCD34D;font-variant-numeric:tabular-nums;white-space:nowrap}
-.info{display:flex;gap:14px;font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+header{background:var(--glass);padding:calc(6px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;z-index:3}
+.cash{display:flex;align-items:baseline;gap:8px;overflow:hidden}
+#stars{font-size:15px;font-weight:800;color:#FDE68A;white-space:nowrap}
+#money{font-size:23px;font-weight:800;line-height:1.1;color:#FCD34D;font-variant-numeric:tabular-nums;white-space:nowrap}
+.info{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:26px;font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .info span{display:inline-flex;gap:5px;align-items:center}.info svg{width:16px;height:16px;color:var(--ice)}
 #temp{color:#FCD34D}
-.speed{grid-row:1/3;grid-column:2;display:flex;gap:4px}
-.speed button{width:44px;height:44px;border-radius:12px;font-weight:800;display:grid;place-items:center;background:rgba(186,230,253,.1)}
+.speed{display:flex;gap:4px}
+#ev{margin-left:auto;height:26px;padding:0 10px;border-radius:9px;background:rgba(245,158,11,.22);color:#FDE68A;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative}
+#ev[hidden],#stars[hidden],#bilan[hidden]{display:none}
+.speed button{width:44px;height:42px;border-radius:12px;font-weight:800;display:grid;place-items:center;background:rgba(186,230,253,.1)}
 .speed button[aria-pressed=true]{background:var(--ice);color:var(--night)}
 
 #stage{position:relative;flex:1;overflow:hidden;background:#BAE6FD}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #tip{position:absolute;top:10px;left:12px;max-width:min(calc(100% - 24px),440px);min-height:44px;padding:8px 14px;border-radius:14px;background:var(--glass);font-size:14px;font-weight:600;text-align:left;display:flex;gap:9px;align-items:center;z-index:1}
-#tip svg{color:var(--amber)}#tip[hidden],#panel[hidden]{display:none}
+#tip svg{color:var(--amber)}#panel[hidden]{display:none}
+#tip{width:min(calc(100% - 24px),440px);padding:7px 12px 8px}#tip .t{flex:1;display:grid;gap:5px}#tip .t span{display:flex;justify-content:space-between;gap:8px;line-height:1.2}
+#tip em{font-style:normal;color:#FCD34D;font-weight:800;white-space:nowrap}#tip i{display:block;height:5px;border-radius:3px;background:rgba(186,230,253,.2);overflow:hidden}#tip u{display:block;height:100%;width:0;background:var(--amber);border-radius:3px}
+#tip.win{background:#15803D}
+#bilan{position:absolute;top:66px;left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),300px);background:rgba(15,23,42,.92);border:1px solid var(--line);border-radius:18px;padding:12px 16px;z-index:5;pointer-events:none}
+#bilan h2{margin:0 0 4px;font-size:18px}#bilan .kv{padding:5px 0}#bilan .net{font-size:18px;font-weight:800;color:#6EE7A8}#bilan .net.neg{color:#FCA5A5}#bilan p{margin:6px 0 0;color:#FCD34D;font-weight:700;font-size:14px}
 #toast{position:absolute;left:50%;top:64px;transform:translate(-50%,-12px);opacity:0;transition:.25s;background:#F8FAFC;color:var(--night);font-weight:700;font-size:14px;padding:9px 15px;border-radius:12px;pointer-events:none;max-width:calc(100% - 24px);width:max-content;text-align:center;z-index:4}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -38,14 +47,17 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ph{display:flex;align-items:center;gap:6px;padding:8px 8px 4px 12px}
 .ph h2{font-size:17px;margin:0;flex:1}
 .seg{display:flex;flex:1;gap:4px}
-.seg button{flex:1;height:44px;border-radius:12px;font-weight:700;font-size:14px;color:var(--mut)}
+.seg button{flex:1 1 auto;padding:0 4px;height:44px;border-radius:12px;font-weight:700;font-size:14px;color:var(--mut)}
 .seg button[aria-pressed=true]{background:rgba(186,230,253,.16);color:var(--ink)}
 .x{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mut)}
-#body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 12px 12px;scrollbar-width:thin}
+#body{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;padding:0 12px 32px;scrollbar-width:thin}
 .row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(186,230,253,.14);color:var(--ice)}
-.row b{display:block;font-size:15px}.row small{display:block;font-size:13px;color:var(--mut);line-height:1.3}
+.row b{display:block;font-size:15px}.row b span{color:#FCD34D;font-size:13px;margin-left:6px;white-space:nowrap}.row small{display:block;font-size:13px;color:var(--mut);line-height:1.3}
+.buy small{color:inherit!important;font-weight:700;opacity:.8}
+.star{background:rgba(245,158,11,.14);border-radius:14px;padding:11px 12px;margin:6px 0 8px;font-size:14px}.star b{display:block;font-size:16px;color:#FDE68A}.star i{display:block;height:7px;border-radius:4px;background:rgba(186,230,253,.18);margin-top:8px;overflow:hidden}.star u{display:block;height:100%;background:var(--amber)}
+.star .buy{width:100%;margin-top:10px}
 .buy{min-width:88px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--amber);color:#1c1303;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .buy:disabled{background:rgba(186,230,253,.1);color:var(--mut);cursor:default}
 .ok{color:#6EE7A8;font-weight:700;font-size:14px;padding:0 6px;text-align:right}
@@ -63,30 +75,32 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .fc div{background:rgba(186,230,253,.1);border-radius:12px;padding:8px 4px;text-align:center;font-size:13px;line-height:1.35}
 .fc div:first-child{background:rgba(245,158,11,.2)}.fc b{display:block;font-size:16px}.fc svg{width:24px;height:24px;color:#FCD34D;margin:3px 0}
-.bars{display:flex;align-items:flex-end;gap:6px;height:92px}
-.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--mut)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:108px;padding-bottom:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.bars div{flex:0 0 calc((100% - 36px)/7);display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--mut)}
 .bars i{display:block;background:var(--ice);border-radius:5px 5px 0 0;min-height:2px;margin:2px auto;width:100%;max-width:44px}
 .bars div:last-child i{background:var(--amber)}
 
 footer{background:var(--glass);z-index:3;padding:8px max(12px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-.g{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:center}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:center}
 .m{font-size:13px;font-weight:700;display:grid;gap:4px}.m div{display:flex;justify-content:space-between}
 .m i{display:block;height:7px;border-radius:4px;background:rgba(186,230,253,.18);overflow:hidden}
 .m i u{display:block;height:100%;border-radius:4px;background:var(--ice);transition:width .3s}
-#repU{background:var(--amber)}.m.low u{background:#F87171!important}
+#repU{background:var(--amber)}#condU{background:#6EE7A8}.lg{display:none}.m.low u{background:#F87171!important}
 #gun{display:flex;align-items:center;gap:7px;height:44px;padding:0 12px;border-radius:12px;background:rgba(186,230,253,.1);font-size:13px;font-weight:700}
 #gun[aria-pressed=true]{background:var(--ice);color:var(--night)}
 nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
 nav button{height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:14px;color:var(--ice)}
 nav button[aria-expanded=true]{background:var(--amber);color:#1c1303}
+@media(max-width:480px){#gunT{display:none}#gun{width:44px;padding:0;justify-content:center}}
 @media(min-width:760px){
- header{padding-inline:20px;grid-template-columns:auto 1fr auto;gap:26px}.info{font-size:16px}.speed{grid-row:1;grid-column:3}
+ .lg{display:inline}.sm{display:none}
+ header{padding-inline:20px;grid-template-columns:auto minmax(0,1fr) auto;gap:26px}.info{font-size:16px;grid-column:2;grid-row:1}.speed{grid-row:1;grid-column:3}#ev{margin-left:0}
  footer{display:flex;gap:28px;align-items:center;padding-inline:20px}.g{flex:1;max-width:520px}nav{margin:0;flex:1;max-width:560px;margin-left:auto}
  #panel{left:14px;right:auto;bottom:14px;top:14px;height:auto;width:370px;border-radius:18px}
  #tip.side{left:398px;max-width:min(440px,calc(100% - 412px))}
 }
-@media(max-width:379px){.info{gap:9px;font-size:13px}.g{gap:9px}.m{font-size:13px;letter-spacing:-.02em}#gun{padding:0 9px}nav button{font-size:13px;gap:5px}.pick button small{letter-spacing:-.03em}}
-@media(max-height:480px){#money{font-size:20px}}
+@media(max-width:379px){#money{font-size:19px}.cash{gap:5px}#stars{font-size:13px}.speed{gap:3px}.info{gap:9px;font-size:13px}.g{gap:9px}.m{font-size:13px;letter-spacing:-.03em}.info span{gap:3px}#ev{padding:0 7px}.seg button{font-size:13px;padding:0 2px}nav button{font-size:13px;gap:5px}.pick button small{letter-spacing:-.03em}}
+@media(max-height:480px){#bilan{top:8px}#money{font-size:20px}}
 @media(prefers-reduced-motion:reduce){#panel{animation:none}#toast,.m u{transition:none}}
 </style>
 </head>
@@ -108,33 +122,40 @@ nav button[aria-expanded=true]{background:var(--amber);color:#1c1303}
 <symbol id="i-tip" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" stroke-width="3.5"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h13l-3 4.5 3 4.5H5"/></symbol>
+<symbol id="i-groom" viewBox="0 0 24 24"><path d="M5 14V7h7l3 7M2 14h16v2a3 3 0 0 1-3 3H6a4 4 0 0 1-4-4zM22 9v9l-4-2M8 10h2"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></symbol>
 </defs></svg>
 
 <div id="app">
 <h1>Alpine Tycoon</h1>
 <header>
-  <div id="money" aria-label="Argent">5 000 €</div>
-  <div class="info">
-    <span title="Skieurs présents"><svg class="i"><use href="#i-man"/></svg><span id="count">0</span></span>
-    <span id="temp">-4°C ❄</span>
-    <span><svg class="i"><use href="#i-clock"/></svg><span id="time">J1 · 08:30</span></span>
-  </div>
+  <div class="cash"><div id="money" aria-label="Argent">5 000 €</div><div id="stars" hidden></div></div>
   <div class="speed" role="group" aria-label="Vitesse du jeu">
     <button id="sp0" data-speed="0" aria-label="Pause"><svg class="i"><use href="#i-pause"/></svg></button>
     <button id="sp1" data-speed="1" aria-label="Vitesse normale">x1</button>
     <button id="sp2" data-speed="2" aria-label="Vitesse double">x2</button>
+    <button id="sp3" data-speed="3" aria-label="Vitesse triple">x3</button>
+  </div>
+  <div class="info">
+    <span title="Skieurs présents"><svg class="i"><use href="#i-man"/></svg><span id="count">0</span></span>
+    <span id="temp">-4°C</span>
+    <span id="time">J1 · 08:30</span>
+    <button id="ev" hidden></button>
   </div>
 </header>
 <main id="stage">
   <canvas id="cv" role="img" aria-label="La montagne et ses skieurs, vus de côté"></canvas>
-  <button id="tip" hidden><svg class="i"><use href="#i-tip"/></svg><span id="tipT"></span></button>
+  <button id="tip"><svg class="i"><use href="#i-flag"/></svg><div class="t"><span><span id="tipT"></span><em id="tipR"></em></span><i><u id="tipU"></u></i></div></button>
   <div id="toast" role="status"></div>
+  <section id="bilan" hidden aria-live="polite"></section>
   <section id="panel" hidden aria-label="Panneau de gestion"><div class="ph" id="head"></div><div id="body"></div></section>
 </main>
 <footer>
   <div class="g">
-    <div class="m" id="repM"><div><span>Réputation</span><span id="repT">50%</span></div><i><u id="repU"></u></i></div>
+    <div class="m" id="repM"><div><span><span class="lg">Réputation</span><span class="sm">Réput.</span></span><span id="repT">50%</span></div><i><u id="repU"></u></i></div>
     <div class="m" id="snowM"><div><span>Neige</span><span id="snowT">85%</span></div><i><u id="snowU"></u></i></div>
+    <div class="m" id="condM"><div><span>Pistes</span><span id="condT">100%</span></div><i><u id="condU"></u></i></div>
     <button id="gun" aria-pressed="false"><svg class="i"><use href="#i-gun"/></svg><span id="gunT">Canons</span></button>
   </div>
   <nav aria-label="Gestion">
@@ -153,23 +174,38 @@ const LIFT_TYPES = [null,
   { name: 'Téléski',             cap: 1, every: 1.4, dur: 14, limit: 12, h: 19 },
   { name: 'Télésiège 4 places',  cap: 4, every: 2.4, dur: 10, limit: 26, h: 30 },
   { name: 'Télécabine',          cap: 8, every: 2.4, dur: 7.5, limit: 48, h: 34 }];
-const LIFT_COST = [[0, 0, 2600, 6500], [0, 2400, 4500, 8500]];
 const LIFT_LABEL = ['Bas → Intermédiaire', 'Intermédiaire → Sommet'];
 const PISTES = {
-  green: { name: 'Piste verte', color: '#22A565', cost: 0,    pass: 12, draw: 1,   dur: 13, turns: 9,  skill: 0, desc: 'Le Lapin Blanc, idéale pour débuter' },
-  blue:  { name: 'Piste bleue', color: '#2F7BEA', cost: 1500, pass: 6,  draw: .7,  dur: 10, turns: 9,  skill: 1, desc: 'Attire plus de skieurs, forfait +6 €' },
-  red:   { name: 'Piste rouge', color: '#E23D3D', cost: 2600, pass: 9,  draw: .8,  dur: 9,  turns: 8,  skill: 2, desc: 'Sommet → intermédiaire, forfait +9 €' },
-  black: { name: 'Piste noire', color: '#111827', cost: 5500, pass: 13, draw: 1,   dur: 13, turns: 15, skill: 3, desc: 'Forfait +13 €, attire les experts (+8 € chacun)' } };
-const FOOD = [null, { name: 'Buvette', cost: 1200 }, { name: "Chalet d'altitude", cost: 3800 }];
-const SHOP = [null, { name: 'Shop location', cost: 1400 }, { name: 'Shop équipement', cost: 4200 }];
-const GUN_COST = 1400, GUN_RUN = 6;                      // achat, puis €/s en marche
+  green: { name: 'Piste verte', color: '#22A565', pass: 12, draw: 1,   dur: 13, turns: 9,  skill: 0, desc: 'Le Lapin Blanc, idéale pour débuter' },
+  blue:  { name: 'Piste bleue', color: '#2F7BEA', pass: 6,  draw: .7,  dur: 10, turns: 9,  skill: 1, desc: 'Attire plus de skieurs' },
+  red:   { name: 'Piste rouge', color: '#E23D3D', pass: 9,  draw: .8,  dur: 9,  turns: 8,  skill: 2, desc: 'Sommet → intermédiaire' },
+  black: { name: 'Piste noire', color: '#111827', pass: 13, draw: 1,   dur: 13, turns: 15, skill: 3, desc: 'Attire les experts, qui paient 8 € de plus' } };
+// Infrastructures : prix d'ouverture, puis prix de la première amélioration (×1,45 à chaque niveau, sans limite)
+const GROWTH = 1.45, TIER2 = 5, TIER3 = 10;              // niveaux qui changent le visuel et le type
+const INFRA = {
+  lift0: { tab: 'lifts',    open: 0,    up: 450 },  lift1: { tab: 'lifts',    open: 2400, up: 650 },
+  green: { tab: 'pistes',   open: 0,    up: 350 },  blue:  { tab: 'pistes',   open: 1500, up: 500 },
+  red:   { tab: 'pistes',   open: 2600, up: 750, need: ['lift1', 'Construis d’abord la remontée du sommet'] },
+  black: { tab: 'pistes',   open: 5500, up: 1200, need: ['red', 'Ouvre d’abord la piste rouge'] },
+  food:  { tab: 'services', open: 1200, up: 450 },  shop:  { tab: 'services', open: 1400, up: 500 },
+  guns:  { tab: 'snow',     open: 1400, up: 500 },  groom: { tab: 'snow',     open: 900,  up: 450 } };
+const EVENTS = {
+  holiday: { name: 'Vacances ×1,8',   long: 'Vacances scolaires : affluence ×1,8', w: 3 },
+  cold:    { name: 'Grand froid ×2',  long: 'Grand froid : chalet et shop rapportent ×2', w: 2, wx: ['cold', -15] },
+  race:    { name: 'Compétition',     long: 'Compétition alpine : la réputation grimpe vite', w: 2 },
+  thaw:    { name: 'Redoux intense',  long: 'Redoux intense : la neige fond deux fois plus vite', w: 1.5, wx: ['thaw', 11] },
+  powder:  { name: 'Poudreuse ×1,3',  long: 'Poudreuse fraîche : neige toute la journée, affluence ×1,3', w: 2, wx: ['snow', -6] },
+  vip:     { name: 'Clients VIP',     long: 'Clients VIP : forfaits ×1,5', w: 1.5 } };
+const STAR_STEP = 25000, STAR_BONUS = .25;               // revenus de saison pour 1 étoile (puis ×4 pour 2, ×9 pour 3...)
+const SPAWN_MAX = 1.5;                                   // au-delà, un personnage représente un groupe
 const PRICES = [{ n: 'Promo', m: .75, d: 1.25 }, { n: 'Normal', m: 1, d: 1 }, { n: 'Premium', m: 1.3, d: .75 }];
 const WX = {
   sun:  { name: 'Ensoleillé',     icon: 'sun',  t: [-5, 0],    snow: -.1, draw: 1.1 },
   snow: { name: 'Chute de neige', icon: 'snow', t: [-7, -2],   snow: .7,  draw: .95 },
   cold: { name: 'Grand froid',    icon: 'cold', t: [-17, -11], snow: .12,  draw: .85 },
   thaw: { name: 'Redoux',         icon: 'melt', t: [5, 9],     snow: -.62, draw: .9 } };
-const H_PER_S = .1, OPEN = 8, CLOSE = 18;                // une journée = 100 s en x1
+const OPEN = 8, CLOSE = 20, DAY_H = CLOSE - OPEN, H_PER_S = DAY_H / 100;  // une journée = 100 s en x1
+const NIGHT = 4;                                         // durée de la nuit en secondes réelles
 const SAVE_KEY = 'alpine-tycoon-v1', MAX_AGENTS = 170;
 
 /* ============ 2. ÉTAT & SAUVEGARDE ============ */
@@ -177,32 +213,68 @@ const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random(
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
 const lerp = (a, b, t) => a + (b - a) * t;
 const $ = id => document.getElementById(id);
-const euro = n => Math.floor(n).toLocaleString('fr-FR') + ' €';
-const newDayStats = () => ({ pass: 0, food: 0, shop: 0, guns: 0, visitors: 0 });
+const dec = n => n.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+function num(n) {                                        // 12 345 puis 1,23 M, 4,56 Md...
+  const a = Math.abs(n); if (a < 1e6) return Math.floor(n).toLocaleString('fr-FR');
+  const u = a < 1e9 ? [1e6, 'M'] : a < 1e12 ? [1e9, 'Md'] : a < 1e15 ? [1e12, 'Bn'] : [10 ** Math.floor(Math.log10(a)), 'e' + Math.floor(Math.log10(a))];
+  return (Math.floor(n / u[0] * 100) / 100).toLocaleString('fr-FR') + ' ' + u[1];
+}
+const short = n => Math.abs(n) < 1e4 ? num(n) : Math.abs(n) < 1e6 ? dec(Math.round(n / 1e3)) + ' k' : dec(n / (Math.abs(n) < 1e9 ? 1e6 : 1e9)) + (Math.abs(n) < 1e9 ? ' M' : ' Md');
+const euro = n => { const t = num(n); return t + (/[a-z]/i.test(t) && !/e/.test(t) ? '€' : ' €'); };
+const nice = n => { const p = 10 ** Math.max(0, Math.floor(Math.log10(Math.max(1, n))) - 1); return Math.round(n / p) * p; };
+const newDayStats = () => ({ pass: 0, food: 0, shop: 0, bonus: 0, guns: 0, inv: 0, visitors: 0 });
 function freshState() {
-  return { v: 1, money: 5000, day: 1, hour: 8.5, rep: 50, snow: 85, temp: -4,
-    lifts: [1, 0], pistes: { green: true, blue: false, red: false, black: false },
-    food: 0, shop: 0, guns: false, gunOn: false, price: 1,
-    wx: [{ k: 'sun', t: -4, h: 9 }, { k: 'snow', t: -5, h: 7 }, { k: 'sun', t: -2, h: 6 }, { k: 'thaw', t: 6, h: 11 }, { k: 'cold', t: -13, h: 9 }],
-    today: newDayStats(), hist: [], total: 0 };
+  return { v: 2, money: 5000, day: 1, hour: 8.5, rep: 50, snow: 85, cond: 100, temp: -4,
+    lv: { lift0: 1, lift1: 0, green: 1, blue: 0, red: 0, black: 0, food: 0, shop: 0, guns: 0, groom: 0 },
+    gunOn: false, price: 1, ev: null, evNext: 'holiday',
+    wx: [{ k: 'sun', t: -4, h: 9 }, { k: 'snow', t: -5, h: 8 }, { k: 'sun', t: -2, h: 8 }, { k: 'thaw', t: 6, h: 11 }, { k: 'cold', t: -13, h: 9 }],
+    today: newDayStats(), hist: [], total: 0,
+    stars: 0, season: 1, allTime: 0, rec: { rev: 0, net: 0, vis: 0 },
+    mi: { n: 0, type: 'visit', key: '', goal: 12, p: 0, rw: 300 }, snd: true };
 }
 let G = freshState();
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(G)); } catch (e) { /* stockage indisponible : on joue sans */ } }
+function migrate(d) {                                    // parties de la première version : mêmes bâtiments, convertis en niveaux
+  const t = [0, 1, TIER2, TIER3], P = d.pistes || {}, L = d.lifts || [1, 0], H = Array.isArray(d.hist) ? d.hist : [], best = Math.max(0, ...H.map(h => h.r || 0));
+  d.lv = { lift0: t[L[0]] || 1, lift1: t[L[1]] || 0, green: 1, blue: +!!P.blue, red: +!!P.red, black: +!!P.black, food: t[d.food] || 0, shop: t[d.shop] || 0, guns: +!!d.guns, groom: 0 };
+  d.rec = { rev: best, net: best, vis: 0 }; d.allTime = d.total || 0; d.v = 2;
+  for (const k of ['pistes', 'lifts', 'food', 'shop', 'guns']) delete d[k];
+}
 function load() {
   try {
     const d = JSON.parse(localStorage.getItem(SAVE_KEY));
-    if (d && d.v === 1 && isFinite(d.money) && Array.isArray(d.wx) && d.wx.length && d.wx.every(w => WX[w.k])) {
-      const f = freshState();
-      G = { ...f, ...d, pistes: { ...f.pistes, ...d.pistes }, today: { ...f.today, ...d.today } };
-      return true;
-    }
-  } catch (e) { /* sauvegarde illisible : nouvelle partie */ }
-  return false;
+    if (!d || !isFinite(d.money) || !Array.isArray(d.wx) || !d.wx.length || !d.wx.every(w => WX[w.k])) return false;
+    const old = d.v === 1; if (old) migrate(d); if (d.v !== 2) return false;
+    const f = freshState();
+    G = { ...f, ...d }; for (const k of ['lv', 'today', 'rec', 'mi']) G[k] = { ...f[k], ...d[k] };
+    if (old) nextMission();
+    recalc(); return true;
+  } catch (e) { return false; /* sauvegarde illisible : nouvelle partie */ }
 }
 let speed = 1;
-const forfait = () => Math.round(Object.keys(PISTES).reduce((s, k) => s + (G.pistes[k] ? PISTES[k].pass : 0), 0) * PRICES[G.price].m);
-const isCold = () => G.temp <= -9;
-function earn(n, src, u, v) { G.money += n; G.total += n; G.today[src] += n; floatText('+' + n + '€', u, v); }
+// Valeurs dérivées des niveaux
+const tierOf = lv => lv >= TIER3 ? 3 : lv >= TIER2 ? 2 : lv ? 1 : 0, svcTier = lv => lv >= TIER2 ? 2 : lv ? 1 : 0;
+const tier = l => tierOf(G.lv['lift' + l]);
+const gain = lv => lv ? 1 + .15 * (lv - 1) : 0;          // +15 % de la valeur de base par niveau
+function liftSpec(lv) {
+  const t = tierOf(lv); if (!t) return null;
+  const T = LIFT_TYPES[t], n = lv - [0, 1, TIER2, TIER3][t], f = Math.min(2.5, 1 + .08 * n);   // même facteur partout : les passagers restent calés sur leur siège
+  return { ...T, every: T.every / f, dur: T.dur / f, limit: Math.round(T.limit * (1 + .1 * n)), flow: Math.round(T.cap / T.every * 60 * (1 + .08 * n)) };
+}
+const pistePass = (k, lv) => Math.round(PISTES[k].pass * gain(lv));
+const gunPower = lv => 1 + .12 * (lv - 1), gunCost = lv => 6 / (1 + .1 * (lv - 1)), wearCut = lv => lv ? 1 / (1 + .15 * (lv - 1)) : 1;
+const priceOf = k => { const lv = G.lv[k], I = INFRA[k]; return lv ? Math.round(I.up * GROWTH ** (lv - 1)) : I.open; };
+const starMult = () => 1 + STAR_BONUS * G.stars;
+const starGain = () => Math.floor(Math.sqrt(G.total / STAR_STEP));
+let SP = [null, null];
+function recalc() { SP = [liftSpec(G.lv.lift0), liftSpec(G.lv.lift1)]; }
+const forfait = () => Math.round(Object.keys(PISTES).reduce((s, k) => s + pistePass(k, G.lv[k]), 0) * PRICES[G.price].m);
+const isCold = () => G.temp <= -9 || G.ev === 'cold';
+const coldMult = () => G.ev === 'cold' ? 2 : isCold() ? 1.6 : 1;
+const dayRev = (t = G.today) => t.pass + t.food + t.shop + t.bonus;
+function earn(n, src, a, dv) {                           // a.g : taille du groupe représenté par le personnage
+  n = Math.round(n * a.g * starMult()); G.money += n; G.total += n; G.allTime += n; G.today[src] += n; floatText('+' + short(n) + '€', a.u, a.v - dv); sfx('cash');
+}
 
 /* ============ 3. GÉOMÉTRIE (coordonnées u,v de 0 à 1, indépendantes de l'écran) ============ */
 const RW = 390, RH = 560;                                // repère de référence pour les distances
@@ -267,16 +339,16 @@ const DECOR = (() => {
 })();
 
 /* ============ 4. SIMULATION ============ */
-let agents = [], floats = [], parts = [], night = 0, spawnAcc = 0, uid = 0, saveT = 0, gunSpent = 0;
+let agents = [], floats = [], parts = [], night = 0, condFrom = 0, spawnAcc = 0, uid = 0, saveT = 0, warned = {};
 const lifts = [{ q: [], clock: 0 }, { q: [], clock: 0 }];
 const JACKET = ['#E23D3D', '#F59E0B', '#2F7BEA', '#7C3AED', '#0D9488', '#DB2777', '#65A30D', '#EA580C', '#0891B2'];
 const HAT = ['#FCD34D', '#F8FAFC', '#1E293B', '#FB7185', '#38BDF8', '#A3E635'];
 const pick = a => a[Math.random() * a.length | 0];
 function makeAgent(u, v) {
   const r = Math.random(); let skill = 0;
-  if (G.pistes.black && r < .28) skill = 3; else if (G.pistes.red && r < .62) skill = 2; else if (G.pistes.blue && r < .85) skill = 1;
-  const n = Object.values(G.pistes).filter(Boolean).length;
-  const a = { id: uid++, u, v, st: 'walk', then: 'exit', skill, board: Math.random() < .3, c: skill === 3 ? '#111827' : pick(JACKET), h: skill === 3 ? '#F59E0B' : pick(HAT),
+  if (G.lv.black && r < .28) skill = 3; else if (G.lv.red && r < .62) skill = 2; else if (G.lv.blue && r < .85) skill = 1;
+  const n = Object.keys(PISTES).filter(k => G.lv[k]).length;
+  const a = { id: uid++, g: Math.max(1, demand() / SPAWN_MAX), u, v, st: 'walk', then: 'exit', skill, board: Math.random() < .3, c: skill === 3 ? '#111827' : pick(JACKET), h: skill === 3 ? '#F59E0B' : pick(HAT),
     runs: 1 + Math.round(rnd(0, 1.6 + n * .25)), ups: 0, ate: false, wait: 0, t: 0, dir: 1, ph: rnd(6.28), pace: rnd(.88, 1.14), mad: 0 };
   agents.push(a); return a;
 }
@@ -284,44 +356,44 @@ function go(a, to, then) { a.st = 'walk'; a.tu = to[0] + rnd(-.012, .012); a.tv 
 function enqueue(a, l) { a.st = 'queue'; a.lift = l; a.wait = 0; lifts[l].q.push(a); }
 function startRun(a, k) { a.st = 'ski'; a.piste = k; a.t = 0; }
 function leave(a) { go(a, SPOT.exit, 'gone'); }
-const queueLimit = l => LIFT_TYPES[G.lifts[l]] ? LIFT_TYPES[G.lifts[l]].limit : 0;
-const lifeOpen = () => G.hour < 16.7;
+const queueLimit = l => SP[l] ? SP[l].limit : 0;
+const lifeOpen = () => G.hour < 18.6;
 
 // Que fait un skieur une fois arrivé quelque part ?
 const ARRIVE = {
   gone(a) { a.dead = true; },
   exit(a) { leave(a); },
   ticket(a) {
-    const p = forfait() + (a.skill === 3 ? 8 : 0);
-    earn(p, 'pass', a.u, a.v - .05); G.today.visitors++;
-    a.st = 'pause'; a.t = .5; a.then = G.shop && Math.random() < (G.shop > 1 ? .55 : .4) + (isCold() ? .25 : 0) ? 'toShop' : 'toLift';
+    const p = (forfait() + (a.skill === 3 ? 8 * gain(G.lv.black) : 0)) * (G.ev === 'vip' ? 1.5 : 1);
+    earn(p, 'pass', a, .05); G.today.visitors += a.g; bump('visit', a.g);
+    a.st = 'pause'; a.t = .5; a.then = G.lv.shop && Math.random() < (G.lv.shop >= TIER2 ? .55 : .4) + (isCold() ? .25 : 0) ? 'toShop' : 'toLift';
   },
   toShop(a) { go(a, SPOT.shop, 'shop'); },
   toLift(a) { enqueue(a, 0); },
-  shop(a) { a.st = 'inside'; a.t = rnd(1.6, 3); a.then = 'shopPay'; },
-  shopPay(a) { earn(Math.round(rnd(8, 15) * (G.shop > 1 ? 1.8 : 1) * (isCold() ? 1.5 : 1)), 'shop', a.u, a.v - .08); enqueue(a, 0); },
-  food(a) { a.st = 'inside'; a.t = rnd(2, 4); a.then = 'foodPay'; },
-  foodPay(a) { earn(Math.round(rnd(6, 10) * (isCold() ? 1.6 : 1)), 'food', a.u, a.v - .08); baseNext(a); },
-  chalet(a) { a.st = 'inside'; a.t = rnd(2.5, 5); a.then = 'chaletPay'; },
-  chaletPay(a) { earn(Math.round(rnd(14, 22) * (isCold() ? 1.6 : 1)), 'food', a.u, a.v - .08); midNext(a); },
+  shop(a) { a.st = 'inside'; a.t = rnd(1.6, 3) / gain(G.lv.shop); a.then = 'shopPay'; },
+  shopPay(a) { earn(rnd(8, 15) * gain(G.lv.shop) * coldMult(), 'shop', a, .08); bump('serve', a.g); enqueue(a, 0); },
+  food(a) { a.st = 'inside'; a.t = rnd(2, 4) / gain(G.lv.food); a.then = 'foodPay'; },
+  foodPay(a) { earn(rnd(6, 10) * gain(G.lv.food) * coldMult(), 'food', a, .08); bump('serve', a.g); baseNext(a); },
+  chalet(a) { a.st = 'inside'; a.t = rnd(2.5, 5) / gain(G.lv.food); a.then = 'chaletPay'; },
+  chaletPay(a) { earn(rnd(10, 16) * gain(G.lv.food) * coldMult(), 'food', a, .08); bump('serve', a.g); midNext(a); },
   lift2(a) { enqueue(a, 1); },
   run(a) { startRun(a, a.piste); }
 };
 function baseNext(a) { if (a.runs > 0 && lifeOpen()) enqueue(a, 0); else leave(a); }
 function atBase(a) {
   a.runs--; a.ups = 0;
-  if (G.food && !a.ate && Math.random() < (isCold() ? .7 : .4)) { a.ate = true; go(a, SPOT.food, 'food'); } else baseNext(a);
+  if (G.lv.food && !a.ate && Math.random() < (isCold() ? .7 : .4)) { a.ate = true; go(a, SPOT.food, 'food'); } else baseNext(a);
 }
 function atMid(a) {
-  if (G.food > 1 && !a.ate && Math.random() < (isCold() ? .6 : .35)) { a.ate = true; go(a, SPOT.chalet, 'chalet'); } else midNext(a);
+  if (G.lv.food >= TIER2 && !a.ate && Math.random() < (isCold() ? .6 : .35)) { a.ate = true; go(a, SPOT.chalet, 'chalet'); } else midNext(a);
 }
 function goRun(a, k) { a.piste = k; a.st = 'walk'; [a.tu, a.tv] = PATH[k][0]; a.then = 'run'; }
 function midNext(a) {
-  if (G.lifts[1] && a.ups < 2 && lifeOpen() && ((G.pistes.red && a.skill >= 1) || (G.pistes.black && a.skill === 3))
+  if (G.lv.lift1 && a.ups < 2 && lifeOpen() && ((G.lv.red && a.skill >= 1) || (G.lv.black && a.skill === 3))
       && lifts[1].q.length < queueLimit(1) * 1.3 && Math.random() < (a.skill > 1 ? .8 : .3)) { a.ups++; go(a, [.7, .5], 'lift2'); return; }
-  goRun(a, G.pistes.blue && Math.random() < (a.skill ? .72 : .15) ? 'blue' : 'green');
+  goRun(a, G.lv.blue && Math.random() < (a.skill ? .72 : .15) ? 'blue' : 'green');
 }
-function atTop(a) { goRun(a, G.pistes.black && (a.skill === 3 && Math.random() < .8 || !G.pistes.red) ? 'black' : 'red'); }
+function atTop(a) { goRun(a, G.lv.black && a.skill === 3 && Math.random() < .8 ? 'black' : 'red'); }
 
 function slot(l, i) {                                    // place n°i dans la file, en serpentin
   const n = l ? 7 : 13, row = i / n | 0, c = row % 2 ? n - 1 - i % n : i % n, gap = 9.5 * V.S;
@@ -335,9 +407,9 @@ function walkTo(a, tu, tv, sp, dt) {
   a.u += dx / d * s / RW; a.v += dy / d * s / RH; return false;
 }
 function demand() {                                      // skieurs par seconde
-  const draw = Object.keys(PISTES).reduce((s, k) => s + (G.pistes[k] ? PISTES[k].draw : 0), 0);
-  const hr = G.hour < 11 ? 1.25 : G.hour < 14 ? 1 : G.hour < 16 ? .65 : 0;
-  return .34 * draw * (.35 + 1.1 * G.rep / 100) * clamp((G.snow - 4) / 46, .08, 1) * WX[G.wx[0].k].draw * PRICES[G.price].d * hr;
+  const draw = Object.keys(PISTES).reduce((s, k) => s + (G.lv[k] ? PISTES[k].draw * (1 + .06 * (G.lv[k] - 1)) : 0), 0) * (1 + .03 * (G.lv.lift0 - 1 + Math.max(0, G.lv.lift1 - 1)));
+  const hr = G.hour < 12 ? 1.25 : G.hour < 15 ? 1 : G.hour < 18 ? .65 : 0;
+  return .34 * draw * (.35 + 1.1 * G.rep / 100) * clamp((G.snow - 4) / 46, .08, 1) * (.6 + .4 * clamp(G.cond / 55, 0, 1)) * WX[G.wx[0].k].draw * PRICES[G.price].d * hr * (G.ev === 'holiday' ? 1.8 : G.ev === 'powder' ? 1.3 : 1);
 }
 function nextWeather() {
   const last = G.wx[G.wx.length - 1].k, bag = { sun: ['snow', 'snow', 'thaw', 'cold'], snow: ['sun', 'sun', 'cold', 'thaw'], cold: ['sun', 'sun', 'snow'], thaw: ['snow', 'cold', 'snow'] }[last];
@@ -345,29 +417,32 @@ function nextWeather() {
 }
 function step(dt) {
   if (night > 0) {                                       // courte transition de nuit
-    const b = night; night -= dt; if (b > 1 && night <= 1) newDay(); return;
+    const b = night, end = .6; night -= dt / Math.max(1, speed);      // durée réelle constante, même en x3
+    if (night < NIGHT - .5 && agents.length) { agents = []; lifts.forEach(l => l.q = []); }
+    G.cond = lerp(condFrom, G.lv.groom ? 100 : Math.min(100, condFrom + 25), groomT());
+    if (b > end && night <= end) newDay(); return;
   }
   G.hour += dt * H_PER_S;
-  if (G.hour >= CLOSE) { G.hour = CLOSE; night = 2; return; }
+  if (G.hour >= CLOSE) { G.hour = CLOSE; endDay(); return; }
   // Météo
   const w = G.wx[0]; w.h -= dt * H_PER_S;
-  if (w.h <= 0) { G.wx.shift(); while (G.wx.length < 5) nextWeather(); toast(WX[G.wx[0].k].name + ' : ' + { sun: 'grand ciel bleu sur les pistes', snow: 'les pistes se rechargent', cold: 'boissons chaudes et gants partent vite', thaw: 'la neige va fondre' }[G.wx[0].k]); }
+  if (w.h <= 0) { G.wx.shift(); while (G.wx.length < 5) nextWeather(); if (!G.ev || !EVENTS[G.ev].wx) toast(WX[G.wx[0].k].name + ' : ' + { sun: 'grand ciel bleu sur les pistes', snow: 'les pistes se rechargent', cold: 'boissons chaudes et gants partent vite', thaw: 'la neige va fondre' }[G.wx[0].k]); }
   G.temp += (G.wx[0].t + Math.sin((G.hour - 9) / 9 * Math.PI) * 1.5 - G.temp) * dt * .12;
   // Neige et canons
-  let ds = WX[G.wx[0].k].snow - agents.length * .0008;
+  let ds = WX[G.wx[0].k].snow * (G.ev === 'thaw' ? 2 : 1) - agents.length * .0008;
   if (G.gunOn) {
-    const c = GUN_RUN * dt;
+    const c = gunCost(G.lv.guns) * dt;
     if (G.money < c) { G.gunOn = false; toast('Plus de trésorerie : canons arrêtés'); }
-    else { G.money -= c; G.today.guns += c; ds += 1; }
+    else { G.money -= c; G.today.guns += c; ds += gunPower(G.lv.guns); }
   }
   G.snow = clamp(G.snow + ds * dt, 0, 100);
   // Arrivées
-  spawnAcc += demand() * dt;
+  spawnAcc += Math.min(SPAWN_MAX, demand()) * dt;
   while (spawnAcc >= 1) { spawnAcc--; if (agents.length < MAX_AGENTS) go(makeAgent(V.uMin - .03, SPOT.exit[1]), SPOT.ticket, 'ticket'); }
   // Remontées : un départ à chaque intervalle
   let over = 0;
   lifts.forEach((L, l) => {
-    const T = LIFT_TYPES[G.lifts[l]]; if (!T) return;
+    const T = SP[l]; if (!T) return;
     const n0 = L.clock / T.every | 0; L.clock += dt;
     if ((L.clock / T.every | 0) > n0) {
       const boarding = [];
@@ -390,8 +465,10 @@ function step(dt) {
   });
   // Réputation
   let dr = 0;
-  if (G.snow > 55 && !over) dr += .2 * (1 - G.rep / 115);
-  if (over) dr -= .1 * Math.min(over, 2.5);
+  const race = G.ev === 'race';
+  if (G.snow > 55 && G.cond > 40 && !over) dr += (race ? .5 : .2) * (1 - G.rep / 115);
+  if (G.cond < 35) dr -= .16 * (1 - G.cond / 35);
+  if (over) dr -= .1 * Math.min(over, 2.5) / (1 + .04 * (G.lv.lift0 + G.lv.lift1));
   if (G.snow < 35) dr -= .28 * (1 - G.snow / 35) + .04;
   G.rep = clamp(G.rep + dr * dt, 0, 100);
   // Skieurs
@@ -399,168 +476,270 @@ function step(dt) {
     if (a.st === 'walk') { if (walkTo(a, a.tu, a.tv, 46 * a.pace, dt)) ARRIVE[a.then](a); }
     else if (a.st === 'pause' || a.st === 'inside') { a.t -= dt; a.moving = false; if (a.t <= 0) ARRIVE[a.then](a); }
     else if (a.st === 'ride') {
-      const T = LIFT_TYPES[G.lifts[a.lift]], L = LINES[a.lift]; a.t += dt / T.dur; a.mad = 0;
+      const T = SP[a.lift], L = LINES[a.lift]; a.t += dt / T.dur; a.mad = 0;
       a.u = lerp(L.a[0], L.b[0], a.t); a.v = lerp(L.a[1], L.b[1], a.t);
       if (a.t >= 1) { a.u = L.b[0]; a.v = L.b[1]; a.lift ? atTop(a) : atMid(a); }
     }
     else if (a.st === 'ski') {
       const P = PISTES[a.piste]; a.t += dt / P.dur * a.pace * (G.snow < 30 ? .75 : 1);
       [a.u, a.v] = along(PATH[a.piste], a.t);
-      if (a.t >= 1) a.piste === 'red' ? atMid(a) : atBase(a);
+      if (a.t >= 1) { wear(a.piste); bump('run', a.g, a.piste); a.piste === 'red' ? atMid(a) : atBase(a); }
     }
   }
   if (agents.some(a => a.dead)) agents = agents.filter(a => !a.dead);
+  // Alertes, une fois par jour chacune
+  if (over > 1.15) warn('queue', 'File trop longue : améliore les remontées');
+  if (G.snow < 45 && !G.gunOn && G.wx[0].k === 'thaw') warn('snow', G.lv.guns ? 'La neige fond : allume les canons' : 'La neige fond : installe des canons à neige');
+  if (G.cond < 30) warn('cond', G.lv.groom ? 'Pistes très abîmées : améliore la dameuse' : 'Pistes très abîmées : il te faut une dameuse');
+  checkMission();
+}
+function warn(k, m) { if (!warned[k]) { warned[k] = 1; toast(m); } }
+function wear(k) {
+  const n = Object.keys(PISTES).filter(p => G.lv[p]).length;
+  G.cond = Math.max(0, G.cond - .42 / (1 + .35 * (n - 1)) / (1 + .05 * (G.lv[k] - 1)) * wearCut(G.lv.groom));
+}
+const groomT = () => clamp((NIGHT - .4 - night) / (NIGHT - 1.1), 0, 1);
+const nightF = () => night > 0 ? clamp(Math.min((NIGHT - night) / .6, night / .6), 0, 1) : 0;
+function endDay() {                                      // bilan affiché pendant la nuit
+  night = NIGHT; condFrom = G.cond; G.gunOn = false;
+  const t = G.today, rev = dayRev(t), net = rev - t.guns, R = [];
+  if (G.rec.rev && rev > G.rec.rev) R.push('revenus'); if (G.rec.net && net > G.rec.net) R.push('bénéfice'); if (G.rec.vis && t.visitors > G.rec.vis) R.push('affluence');
+  $('bilan').innerHTML = `<h2>Bilan du jour ${G.day}</h2>` + [['Skieurs', num(Math.round(t.visitors))], ['Revenus', euro(rev)], ['Coûts des canons', (t.guns >= 1 ? '−' : '') + euro(t.guns)]].map(([a, b]) => `<div class="kv"><span>${a}</span><b>${b}</b></div>`).join('')
+    + `<div class="kv net ${net < 0 ? 'neg' : ''}"><span>Bénéfice net</span><b>${euro(net)}</b></div>` + (R.length ? `<p>Nouveau record : ${R.join(', ')}</p>` : '') + (G.lv.groom ? '' : '<p>Sans dameuse, les pistes récupèrent mal</p>');
+  $('toast').classList.remove('on'); $('bilan').hidden = false; sfx(R.length ? 'win' : 'night');
 }
 function newDay() {
-  const t = G.today, tot = t.pass + t.food + t.shop - t.guns;
-  G.hist.push({ d: G.day, r: Math.round(tot) }); if (G.hist.length > 6) G.hist.shift();
-  toast('Jour ' + G.day + ' : ' + (tot >= 0 ? '+' : '') + euro(tot) + ', ' + t.visitors + ' skieurs');
-  G.day++; G.hour = OPEN; G.today = newDayStats();
+  const t = G.today, rev = dayRev(t), net = rev - t.guns;
+  G.hist.push({ d: G.day, r: Math.round(net) }); if (G.hist.length > 60) G.hist.shift();
+  G.rec = { rev: Math.max(G.rec.rev, rev), net: Math.max(G.rec.net, net), vis: Math.max(G.rec.vis, t.visitors) };
+  G.cond = G.lv.groom ? 100 : Math.min(100, condFrom + 25);
+  G.day++; G.hour = OPEN; G.today = newDayStats(); warned = {};
+  G.ev = G.evNext; G.evNext = pickEvent();
+  const E = EVENTS[G.ev]; if (E && E.wx) G.wx[0] = { k: E.wx[0], t: E.wx[1], h: DAY_H };
+  $('bilan').hidden = true; if (E) toast(E.long);
   agents = []; lifts.forEach(l => l.q = []); spawnAcc = 2; save();
+}
+function pickEvent() {
+  if (Math.random() < .3) return null;
+  const ks = Object.keys(EVENTS).filter(k => k !== G.ev); let x = Math.random() * ks.reduce((s, k) => s + EVENTS[k].w, 0);
+  for (const k of ks) if ((x -= EVENTS[k].w) < 0) return k; return null;
+}
+
+/* ---- Missions ---- */
+const infraName = k => PISTES[k] ? PISTES[k].name : { lift0: 'Remontée du bas', lift1: 'Remontée du sommet', food: svcTier(G.lv.food) > 1 ? 'Chalet d’altitude' : 'Buvette', shop: 'Ski shop', guns: 'Canons à neige', groom: 'Dameuse' }[k];
+const locked = k => INFRA[k].need && !G.lv[INFRA[k].need[0]];
+function nextMission() {
+  const n = G.mi.n, last = G.mi.type, H = G.hist.slice(-3), avg = H.length ? Math.max(0, H.reduce((s, h) => s + h.r, 0) / H.length) : 0;
+  const rw = nice(250 * starMult() + avg * .25), mk = (type, goal, key = '') => { G.mi = { n, type, key, goal, p: 0, rw }; };
+  const intro = [null, 'blue', 'food', 'groom', 'lift1', 'guns', 'red'][n];     // premières missions : on découvre les bâtiments
+  if (intro && !G.lv[intro] && !locked(intro)) return mk('level', 1, intro);
+  const vis = Math.max(20, demand() * 60 || G.rec.vis * .5), O = Object.keys(PISTES).filter(k => G.lv[k]);
+  const C = [() => mk('visit', nice(Math.max(20, vis))), () => mk('day', nice(Math.max(400 * starMult(), avg * 1.15))), () => mk('run', nice(Math.max(20, vis * .6)), pick(O)),
+    () => { const ks = Object.keys(INFRA).filter(k => !locked(k)).sort((a, b) => priceOf(a) - priceOf(b)).slice(0, 5), k = pick(ks); mk('level', G.lv[k] ? G.lv[k] + 1 + (Math.random() < .5) : 1, k); }];
+  if (G.lv.food || G.lv.shop) C.push(() => mk('serve', nice(Math.max(12, vis * .4))));
+  if (G.rep < 80) C.push(() => mk('rep', Math.min(95, Math.ceil((G.rep + 10) / 5) * 5)));
+  do pick(C)(); while (G.mi.type === last && last !== 'level');
+}
+function bump(type, n, key) { if (night <= 0 && G.mi.type === type && (!G.mi.key || G.mi.key === key)) G.mi.p += n; }
+function missionText() {
+  const m = G.mi, q = num(m.goal);
+  return { visit: `Accueillir ${q} skieurs`, day: `Gagner ${euro(m.goal)} en une journée`, run: `${q} descentes, ${m.key && PISTES[m.key] ? PISTES[m.key].name.toLowerCase() : ''}`, serve: `Servir ${q} clients au chalet ou au shop`, rep: `Atteindre ${q} % de réputation`,
+    level: m.goal === 1 ? { blue: 'Ouvrir la piste bleue', red: 'Ouvrir la piste rouge', black: 'Ouvrir la piste noire', food: 'Construire la buvette', shop: 'Construire le ski shop', groom: 'Acheter une dameuse', guns: 'Installer des canons à neige', lift1: 'Relier le sommet' }[m.key] || '' : `${infraName(m.key)} au niv. ${m.goal}` }[m.type];
+}
+function missionP() { const m = G.mi; return m.type === 'day' ? G.today.pass + G.today.food + G.today.shop : m.type === 'level' ? G.lv[m.key] : m.type === 'rep' ? G.rep : m.p; }
+function checkMission() {
+  if (missionP() < G.mi.goal) return;
+  const rw = G.mi.rw; G.money += rw; G.total += rw; G.allTime += rw; G.today.bonus += rw; G.mi.n++;
+  toast('Mission réussie : +' + euro(rw)); sfx('win'); $('tip').classList.add('win'); setTimeout(() => $('tip').classList.remove('win'), 900);
+  nextMission(); save();
+}
+
+/* ---- Nouvelle saison ---- */
+function prestige() {
+  const g = starGain(); if (g < 1) return;
+  const { stars, season, allTime, rec, mi, snd } = G;
+  G = { ...freshState(), stars: stars + g, season: season + 1, allTime, rec, snd, mi: { ...mi, n: Math.max(7, mi.n) } };
+  restart(); toast('Saison ' + G.season + ' : ' + G.stars + (G.stars > 1 ? ' étoiles' : ' étoile') + ', revenus +' + Math.round(G.stars * STAR_BONUS * 100) + ' %'); sfx('win');
+}
+function restart(whole) {
+  night = 0; spawnAcc = 0; floats = []; parts = []; warned = {}; bgKey = ''; speed = 1; $('bilan').hidden = true;
+  recalc(); populate(); if (!whole) nextMission(); save(); openTab(null);
 }
 function populate() {                                    // montagne vivante dès la première image
   agents = []; lifts.forEach(l => { l.q = []; l.clock = 0; });
-  if (G.hour > 16) return;
-  const T = LIFT_TYPES[G.lifts[0]];
+  if (G.hour > 17) return;
+  const T = SP[0];
   for (let i = 0; i < 4; i++) { const a = makeAgent(0, 0); enqueue(a, 0); [a.u, a.v] = slot(0, i); }
-  for (let i = 0; i < 5; i++) { const a = makeAgent(0, 0); a.st = 'ride'; a.lift = 0; a.seat = 0; a.grp = 1; a.t = Math.min(.95, (1 + i * 2) * T.every / T.dur); }
-  for (let i = 0; i < 6; i++) { const a = makeAgent(0, 0), ks = Object.keys(PISTES).filter(k => G.pistes[k]); startRun(a, ks[i % ks.length]); a.t = .08 + i * .15; }
+  for (let i = 0; i < 5; i++) { const a = makeAgent(0, 0); a.st = 'ride'; a.lift = 0; a.seat = 0; a.grp = 1; a.t = Math.min(.95, (1 + i * (tier(0) > 1 ? 1 : 2)) * T.every / T.dur); }
+  for (let i = 0; i < 6; i++) { const a = makeAgent(0, 0), ks = Object.keys(PISTES).filter(k => G.lv[k]); startRun(a, ks[i % ks.length]); a.t = .08 + i * .15; }
   for (let i = 0; i < 3; i++) go(makeAgent(.02 + i * .07, .972), SPOT.ticket, 'ticket');
 }
 
-/* ============ 5. CONSTRUCTION ============ */
-function offers() {
-  const L = [0, 1].map(l => {
-    const lv = G.lifts[l], n = lv + 1, T = LIFT_TYPES[n], cur = LIFT_TYPES[lv];
-    const flow = t => Math.round(t.cap / t.every * 60);
-    return { id: 'lift' + l, icon: 'lift', name: T ? (lv ? cur.name + ' → ' + T.name : T.name) : cur.name, desc: LIFT_LABEL[l] + '. ' + (T ? (lv ? flow(cur) + ' → ' : '') + flow(T) + ' skieurs/min' : flow(cur) + ' skieurs/min'), cost: T ? LIFT_COST[l][n] : null, done: 'Au maximum' };
-  });
-  const P = Object.keys(PISTES).map(k => ({ id: 'piste-' + k, dot: PISTES[k].color, name: PISTES[k].name, desc: PISTES[k].desc, cost: G.pistes[k] ? null : PISTES[k].cost, done: 'Ouverte',
-    need: k === 'red' && !G.lifts[1] ? 'Construis d’abord la remontée du sommet' : k === 'black' && !G.pistes.red ? 'Ouvre d’abord la piste rouge' : '' }));
-  const S = [
-    { id: 'food', icon: 'cup', name: (FOOD[G.food + 1] || FOOD[2]).name, desc: G.food === 0 ? 'Chocolats chauds en bas des pistes, ventes en hausse par grand froid' : G.food === 1 ? 'Repas à 14-22 € au palier intermédiaire, en plus de la buvette' : 'Buvette et restaurant ouverts', cost: G.food < 2 ? FOOD[G.food + 1].cost : null, done: 'Au maximum' },
-    { id: 'shop', icon: 'shop', name: (SHOP[G.shop + 1] || SHOP[2]).name, desc: G.shop === 0 ? 'Panier moyen en hausse à l’arrivée, gants et vestes par grand froid' : G.shop === 1 ? 'Plus de clients et des paniers 80 % plus gros' : 'Location et vente au complet', cost: G.shop < 2 ? SHOP[G.shop + 1].cost : null, done: 'Au maximum' },
-    { id: 'guns', icon: 'gun', name: 'Canons à neige', desc: 'Compensent le redoux. ' + GUN_RUN + ' €/s en marche', cost: G.guns ? null : GUN_COST, done: 'Installés' }];
-  return { lifts: L, pistes: P, services: S };
+/* ============ 5. CONSTRUCTION & NIVEAUX ============ */
+function offer(k) {
+  const lv = G.lv[k], n = lv + 1, o = { id: k, lv, cost: priceOf(k), need: locked(k) ? INFRA[k].need[1] : '', icon: { food: 'cup', shop: 'shop', guns: 'gun', groom: 'groom' }[k] || 'lift', name: infraName(k), desc: '' };
+  if (PISTES[k]) { o.dot = PISTES[k].color; o.desc = lv ? `Forfait +${pistePass(k, lv)} → +${pistePass(k, n)} €, capacité +6 %` : `${PISTES[k].desc}. Forfait +${PISTES[k].pass} €`; }
+  else if (k.startsWith('lift')) {
+    const a = liftSpec(lv), b = liftSpec(n); o.name = LIFT_LABEL[+k[4]];
+    o.desc = lv ? `${a.name}. ${a.flow} → ${b.flow} skieurs/min` + (b.name !== a.name ? `, devient ${b.name.toLowerCase()}` : '') : `${b.name}. ${b.flow} skieurs/min, ouvre l’accès à la piste rouge`;
+  } else if (k === 'food' || k === 'shop') {
+    const av = k === 'food' ? 8 : 11.5, w = k === 'food' ? 'chalet d’altitude' : 'grand magasin';
+    o.desc = lv ? `Panier ${dec(av * gain(lv))} → ${dec(av * gain(n))} €, service plus rapide` + (n === TIER2 ? `, ouvre le ${w}` : '') : k === 'food' ? 'Boissons chaudes en bas des pistes, plus chères par grand froid' : 'Location à l’arrivée, gants et vestes par grand froid';
+  } else if (k === 'guns') o.desc = lv ? `Puissance ${dec(gunPower(lv) * 100)} → ${dec(gunPower(n) * 100)} %, coût ${dec(gunCost(lv))} → ${dec(gunCost(n))} €/s` : 'Compensent le redoux. 6 €/s en marche';
+  else o.desc = lv ? `Pistes à 100 % chaque nuit. Usure −${Math.round(100 - wearCut(lv) * 100)} → −${Math.round(100 - wearCut(n) * 100)} %` : 'Remet les pistes à 100 % chaque nuit';
+  return o;
 }
-const allOffers = () => { const o = offers(); return [...o.lifts, ...o.pistes, ...o.services]; };
-function buy(id) {
-  const o = allOffers().find(x => x.id === id);
-  if (!o || o.cost === null || o.need || G.money < o.cost) return;
-  G.money -= o.cost;
-  let at;
-  if (id.startsWith('lift')) {
-    const l = +id[4];
-    agents.forEach(a => { if (a.st === 'ride' && a.lift === l) a.t = 1; });   // les passagers en cours arrivent en haut
-    G.lifts[l]++; lifts[l].clock = 0; at = [LINES[l].a, LINES[l].b];
-  } else if (id.startsWith('piste-')) { const k = id.slice(6); G.pistes[k] = true; at = [PATH[k][5], PATH[k][45], PATH[k][85]]; }
-  else if (id === 'food') { G.food++; at = [G.food > 1 ? SPOT.chalet : SPOT.food]; }
-  else if (id === 'shop') { G.shop++; at = [SPOT.shop]; }
-  else { G.guns = true; at = [[.2, .74], [.84, .74]]; }
+function buy(k) {
+  if (!INFRA[k] || locked(k)) return;
+  const cost = priceOf(k); if (G.money < cost) return;
+  G.money -= cost; G.today.inv += cost; const l = k.startsWith('lift') ? +k[4] : -1, t0 = l < 0 ? 0 : tier(l), old = SP[l];
+  G.lv[k]++; recalc();
+  if (l >= 0) {
+    if (tier(l) !== t0) { agents.forEach(a => { if (a.st === 'ride' && a.lift === l) a.t = 1; }); lifts[l].clock = 0; }   // nouveau type : les passagers arrivent en haut
+    else lifts[l].clock *= SP[l].every / old.every;
+  }
+  const at = PISTES[k] ? [PATH[k][5], PATH[k][45], PATH[k][85]] : l >= 0 ? [LINES[l].a, LINES[l].b] : k === 'food' ? [G.lv.food === TIER2 ? SPOT.chalet : SPOT.food] : k === 'shop' ? [SPOT.shop] : k === 'guns' ? [[.2, .74], [.84, .74]] : [[.5, .93]];
   at.forEach(p => { for (let i = 0; i < 16; i++) parts.push({ u: p[0], v: p[1] - .02, x: 0, y: 0, vx: rnd(-46, 46), vy: rnd(-55, 8), life: rnd(.5, 1), r: rnd(2, 5) }); });
-  floatText('-' + o.cost + '€', at[0][0], at[0][1] - .04, '#F87171');
-  toast('C’est prêt : ' + o.name.split(' → ').pop()); bgKey = ''; save(); refresh();
+  floatText('Niv. ' + G.lv[k], at[0][0], at[0][1] - .04, '#BAE6FD'); sfx('buy');
+  if (G.lv[k] === 1) toast('C’est prêt : ' + infraName(k)); else if (t0 && tier(l) !== t0) toast('Nouvelle remontée : ' + SP[l].name);
+  bgKey = ''; save(); refresh();
 }
 function toggleGun() {
-  if (!G.guns) { openTab('build', 'services'); return; }
-  G.gunOn = !G.gunOn; if (G.gunOn && G.money < GUN_RUN) { G.gunOn = false; toast('Pas assez d’argent pour les canons'); }
+  if (!G.lv.guns) { openTab('build', 'snow'); return; }
+  if (night > 0) return;
+  G.gunOn = !G.gunOn; if (G.gunOn && G.money < 6) { G.gunOn = false; toast('Pas assez d’argent pour les canons'); }
   save(); refresh();
 }
 
-/* ============ 6. INTERFACE ============ */
+/* ============ 6. SON & INTERFACE ============ */
+let AC = null, cashT = 0;
+function tone(f, at, d, vol, type = 'sine') {
+  const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at; o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02);
+}
+function sfx(k) {                                        // petits sons synthétisés, actifs après le premier toucher
+  if (!G.snd || !AC || AC.state !== 'running' || document.hidden) return;
+  if (k === 'cash') { if (AC.currentTime - cashT < .35) return; cashT = AC.currentTime; tone(1180, 0, .09, .018); tone(1570, .05, .12, .014); }
+  else if (k === 'buy') { tone(330, 0, .12, .06, 'triangle'); tone(494, .08, .2, .06, 'triangle'); }
+  else if (k === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .09, .28, .05, 'triangle'));
+  else if (k === 'night') { tone(392, 0, .7, .035); tone(294, .25, .9, .035); }
+}
+function wakeAudio() { if (!G.snd) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume(); } catch (e) { AC = null; } }
+
 const ico = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
-let tab = null, sub = 'lifts', sig = '', resetArm = false, toastT = 0, tipGo = null;
+let tab = null, sub = 'lifts', sig = '', arm = '', settings = false, toastT = 0;
 function toast(m) { $('toast').textContent = m; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 2800); }
 function openTab(t, s) {
-  tab = t; if (s) sub = s; sig = ''; resetArm = false;
+  tab = t; if (s) sub = s; sig = ''; arm = ''; settings = false;
   $('panel').hidden = !t; $('tip').classList.toggle('side', !!t);
   for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-expanded', b.dataset.tab === t);
   measure(); refresh(); $('body').scrollTop = 0;
 }
 const closeB = `<button class="x" id="closeP" data-close aria-label="Fermer">${ico('x')}</button>`;
+const kv = (n, id) => `<div class="kv"><span>${n}</span><b id="l-${id}"></b></div>`;
+const put = (id, t) => { const e = $('l-' + id); if (e && e.textContent !== t) e.textContent = t; };
+// Le HTML n'est reconstruit que si la structure change (sig) ; les chiffres vivants passent par put(), pour ne jamais casser un défilement
 function renderPanel() {
   if (!tab) return;
-  let s, head, body;
+  let s, head, body, H = null;
   if (tab === 'build') {
-    const O = offers()[sub]; s = tab + sub + JSON.stringify(O) + O.map(o => G.money >= o.cost);
-    head = `<div class="seg" role="group" aria-label="Catégorie">${[['lifts', 'Remontées'], ['pistes', 'Pistes'], ['services', 'Services']].map(([k, n]) => `<button id="s-${k}" data-sub="${k}" aria-pressed="${k === sub}">${n}</button>`).join('')}</div>${closeB}`;
-    body = O.map(o => `<div class="row"><span class="ic">${o.dot ? `<span class="dot" style="background:${o.dot}"></span>` : ico(o.icon)}</span><div><b>${o.name}</b><small>${o.need || o.desc}</small></div>${o.cost === null ? `<span class="ok">${o.done}</span>` : `<button class="buy" id="b-${o.id}" data-buy="${o.id}" ${o.need || G.money < o.cost ? 'disabled' : ''} aria-label="Acheter ${o.name}, ${euro(o.cost)}">${euro(o.cost)}</button>`}</div>`).join('');
+    const O = Object.keys(INFRA).filter(k => INFRA[k].tab === sub).map(offer); s = tab + sub + JSON.stringify(O) + O.map(o => G.money >= o.cost);
+    head = `<div class="seg" role="group" aria-label="Catégorie">${[['lifts', 'Remontées'], ['pistes', 'Pistes'], ['services', 'Services'], ['snow', 'Neige']].map(([k, n]) => `<button id="s-${k}" data-sub="${k}" aria-pressed="${k === sub}">${n}</button>`).join('')}</div>${closeB}`;
+    body = O.map(o => `<div class="row"><span class="ic">${o.dot ? `<span class="dot" style="background:${o.dot}"></span>` : ico(o.icon)}</span><div><b>${o.name}${o.lv ? `<span>Niv. ${o.lv}</span>` : ''}</b><small>${o.need || o.desc}</small></div><button class="buy" id="b-${o.id}" data-buy="${o.id}" ${o.need || G.money < o.cost ? 'disabled' : ''} aria-label="${o.lv ? 'Améliorer' : 'Construire'} ${o.name}, ${euro(o.cost)}">${euro(o.cost)}<small>${o.lv ? 'Niv. ' + (o.lv + 1) : 'Construire'}</small></button></div>`).join('');
+  } else if (tab === 'resort' && settings) {
+    s = tab + 'set' + G.snd + arm;
+    head = `<h2>Réglages</h2><button class="x" id="gear" data-gear aria-label="Retour à la station" aria-pressed="true">${ico('home')}</button>${closeB}`;
+    body = `<div class="kv"><span>Sauvegarde</span><b>Automatique, sur cet appareil</b></div>
+    <button class="ghost" id="snd" data-snd aria-pressed="${G.snd}">Son : ${G.snd ? 'activé' : 'coupé'}</button>
+    <button class="ghost ${arm === 'reset' ? 'warn' : ''}" id="reset" data-reset>${arm === 'reset' ? 'Tout effacer, étoiles comprises ? Touche encore' : 'Recommencer de zéro'}</button>`;
   } else if (tab === 'resort') {
-    s = tab + G.price + forfait() + resetArm + G.lifts;
-    head = `<h2>Station</h2>${closeB}`;
+    const g = starGain(), nx = STAR_STEP * (g + 1) ** 2;
+    s = [tab, G.price, forfait(), arm, G.lv.lift1 > 0, g, G.stars, G.mi.n, G.mi.type].join();
+    head = `<h2>Station, saison ${G.season}</h2><button class="x" id="gear" data-gear aria-label="Réglages et son">${ico('gear')}</button>${closeB}`;
     const base = forfait() / PRICES[G.price].m;
-    body = `<div class="lbl">Prix du forfait</div><div class="pick">${PRICES.map((p, i) => `<button id="p-${i}" data-price="${i}" aria-pressed="${i === G.price}">${p.n}<br>${Math.round(base * p.m)} €<small>${['Affluence +25 %', 'Affluence stable', 'Affluence −25 %'][i]}</small></button>`).join('')}</div>
-    <div class="kv"><span>Affluence prévue</span><b id="l-dem"></b></div>
-    <div class="kv"><span>File remontée 1</span><b id="l-q0"></b></div>
-    ${G.lifts[1] ? '<div class="kv"><span>File remontée 2</span><b id="l-q1"></b></div>' : ''}
-    <div class="kv"><span>Réputation</span><b id="l-rep"></b></div>
-    <div class="kv"><span>Sauvegarde</span><b>Automatique</b></div>
-    <button class="ghost ${resetArm ? 'warn' : ''}" id="reset" data-reset>${resetArm ? 'Tout effacer ? Touche encore pour confirmer' : 'Nouvelle partie'}</button>`;
+    body = `<div class="lbl">Prix du forfait</div><div class="pick">${PRICES.map((p, i) => `<button id="p-${i}" data-price="${i}" aria-pressed="${i === G.price}">${p.n}<br>${euro(Math.round(base * p.m))}<small>${['Affluence +25 %', 'Affluence stable', 'Affluence −25 %'][i]}</small></button>`).join('')}</div>
+    <div class="star"><b>Nouvelle saison</b>${g ? `Repars de zéro avec ${g} ${g > 1 ? 'étoiles' : 'étoile'} de plus : +${g * 25} % sur tous les revenus, pour toujours.` : `Disponible à ${euro(STAR_STEP)} de revenus cumulés. Chaque étoile donne +25 % sur tous les revenus.`}<i><u id="l-bar"></u></i><small id="l-next"></small>
+    ${g ? `<button class="buy" id="prestige" data-prestige>${arm === 'prestige' ? 'Confirmer : argent et bâtiments remis à zéro' : 'Lancer la saison ' + (G.season + 1)}</button>` : ''}</div>
+    ${kv('Bonus des étoiles', 'st')}${kv('Affluence prévue', 'dem')}${kv('File du bas', 'q0')}${G.lv.lift1 ? kv('File du sommet', 'q1') : ''}${kv('Réputation', 'rep')}${kv('Revenus de la saison', 'tot')}
+    <button class="ghost" id="skip" data-skip>Changer de mission</button>
+    <div class="kv" style="border:0;margin-top:6px"><span>Sauvegarde</span><b>Automatique</b></div>`;
   } else {
-    let h = G.day * 10 + G.hour - OPEN - 10;             // heures d'ouverture écoulées
-    const cards = G.wx.slice(0, 4).map((w, i) => { const d = Math.floor(h / 10) + 1, hh = Math.floor(h % 10 + OPEN); h += w.h; return `<div>${i ? `J${d}, ${hh}h` : 'En cours'}<br>${ico(WX[w.k].icon)}<b>${Math.round(i ? w.t : G.temp)}°C</b>${WX[w.k].name}</div>`; });
-    const t = G.today, now = Math.round(t.pass + t.food + t.shop - t.guns), H = [...G.hist, { d: G.day, r: now }], mx = Math.max(1, ...H.map(x => x.r));
-    s = tab + cards.join() + H.map(x => x.r) + t.visitors;
+    let h = (G.day - 1) * DAY_H + G.hour - OPEN;         // heures d'ouverture écoulées
+    const cards = G.wx.slice(0, 4).map((w, i) => { const d = Math.floor(h / DAY_H) + 1, hh = Math.floor(h % DAY_H + OPEN); h += w.h; return `<div>${i ? `J${d}, ${hh}h` : 'En cours'}<br>${ico(WX[w.k].icon)}<b>${Math.round(i ? w.t : G.temp)}°C</b>${WX[w.k].name}</div>`; });
+    H = [...G.hist, { d: G.day, r: Math.round(dayRev() - G.today.guns) }];
+    s = tab + cards.join() + G.day + G.ev + G.evNext;
     head = `<h2>Météo et stats</h2>${closeB}`;
-    body = `<div class="fc">${cards.join('')}</div><div class="lbl">Bénéfice par jour (€)</div><div class="bars">${H.map(x => `<div>${x.r.toLocaleString('fr-FR')}<i style="height:${Math.max(2, x.r / mx * 52)}px"></i>J${x.d}</div>`).join('')}</div>
-    <div class="lbl">Aujourd’hui</div>${[['Skieurs accueillis', t.visitors], ['Forfaits', euro(t.pass)], ['Buvette et chalet', euro(t.food)], ['Shop', euro(t.shop)], ['Canons à neige', (t.guns >= 1 ? '−' : '') + euro(t.guns)]].map(([a, b]) => `<div class="kv"><span>${a}</span><b>${b}</b></div>`).join('')}`;
+    body = `<div class="fc">${cards.join('')}</div>
+    <div class="kv"><span>Aujourd’hui</span><b>${G.ev ? EVENTS[G.ev].name : 'Journée normale'}</b></div><div class="kv"><span>Demain</span><b>${G.evNext ? EVENTS[G.evNext].name : 'Journée normale'}</b></div>
+    <div class="lbl">Bénéfice par jour (€)${H.length > 7 ? ', glisse pour remonter le temps' : ''}</div><div class="bars" id="bars" tabindex="0" aria-label="Bénéfice par jour">${H.map((x, i) => `<div><span id="l-v${i}"></span><i id="l-b${i}"></i>J${x.d}</div>`).join('')}</div>
+    <div class="lbl">Aujourd’hui</div>${kv('Skieurs accueillis', 'vis')}${kv('Forfaits', 'pass')}${kv('Buvette et chalet', 'food')}${kv('Shop', 'shop')}${kv('Missions', 'bonus')}${kv('Canons à neige', 'guns')}${kv('Investissements', 'inv')}
+    <div class="lbl">Records</div>${kv('Meilleur bénéfice', 'rn')}${kv('Plus forte affluence', 'rv')}${kv('Revenus depuis toujours', 'all')}`;
   }
   if (s !== sig) {
-    sig = s; const y = $('body').scrollTop, f = document.activeElement && document.activeElement.id, had = $('panel').contains(document.activeElement);
-    $('head').innerHTML = head; $('body').innerHTML = body; $('body').scrollTop = y; if (had && f && $(f)) $(f).focus({ preventScroll: true });
+    const y = $('body').scrollTop, f = document.activeElement && document.activeElement.id, had = $('panel').contains(document.activeElement), ob = $('bars'), keep = ob && ob.scrollLeft < ob.scrollWidth - ob.clientWidth - 8 ? ob.scrollLeft : 1e6;
+    sig = s; $('head').innerHTML = head; $('body').innerHTML = body; $('body').scrollTop = y; if ($('bars')) $('bars').scrollLeft = keep;
+    if (had && f && $(f)) $(f).focus({ preventScroll: true });
   }
-  if (tab === 'resort') {
-    $('l-dem').textContent = Math.round(demand() * 60) + ' skieurs/min';
-    [0, 1].forEach(l => { if ($('l-q' + l)) $('l-q' + l).textContent = lifts[l].q.length + ' / ' + queueLimit(l) + (lifts[l].q.length > queueLimit(l) ? ', trop longue' : ', fluide'); });
-    $('l-rep').textContent = G.snow < 35 ? 'En baisse, manque de neige' : lifts.some((L, l) => L.q.length > queueLimit(l)) ? 'En baisse, trop d’attente' : G.snow > 55 ? 'En hausse' : 'Stable';
+  if (tab === 'resort' && !settings) {
+    const g = starGain(), a = STAR_STEP * g * g, b = STAR_STEP * (g + 1) ** 2;
+    $('l-bar').style.width = clamp((G.total - a) / (b - a) * 100, 0, 100) + '%'; put('next', `${euro(G.total)} sur ${euro(b)} pour ${g ? 'une étoile de plus' : 'la première étoile'}`);
+    put('st', G.stars + ' ★, +' + G.stars * 25 + ' %'); put('dem', num(Math.round(demand() * 60)) + ' skieurs/min'); put('tot', euro(G.total));
+    [0, 1].forEach(l => put('q' + l, lifts[l].q.length + ' / ' + queueLimit(l) + (lifts[l].q.length > queueLimit(l) ? ', trop longue' : ', fluide')));
+    put('rep', G.snow < 35 ? 'En baisse, manque de neige' : G.cond < 35 ? 'En baisse, pistes abîmées' : lifts.some((L, l) => L.q.length > queueLimit(l)) ? 'En baisse, trop d’attente' : G.snow > 55 && G.cond > 40 ? 'En hausse' : 'Stable');
+  } else if (H) {
+    const t = G.today, mx = Math.max(1, ...H.map(x => x.r));
+    H.forEach((x, i) => { put('v' + i, short(x.r)); const e = $('l-b' + i); if (e) e.style.height = Math.max(2, x.r / mx * 52) + 'px'; });
+    put('vis', num(Math.round(t.visitors))); for (const k of ['pass', 'food', 'shop', 'bonus']) put(k, euro(t[k])); for (const k of ['guns', 'inv']) put(k, (t[k] >= 1 ? '−' : '') + euro(t[k]));
+    put('rn', euro(G.rec.net)); put('rv', num(Math.round(G.rec.vis)) + ' skieurs'); put('all', euro(G.allTime));
   }
-}
-function advice() {
-  const o = Object.fromEntries(allOffers().map(x => [x.id, x])), can = id => o[id].cost !== null && !o[id].need && G.money >= o[id].cost;
-  if (G.gunOn && G.snow > 97) return ['Neige au maximum : coupe les canons pour économiser', () => toggleGun()];
-  if (G.snow < 55 && !G.gunOn && G.temp > 0) return G.guns ? ['La neige fond : allume les canons', () => toggleGun()] : ['La neige fond : installe des canons à neige', () => openTab('build', 'services')];
-  for (const l of [0, 1]) if (G.lifts[l] && lifts[l].q.length > queueLimit(l) && G.lifts[l] < 3) return ['File trop longue : améliore ' + (l ? 'la remontée du sommet' : 'la remontée du bas'), () => openTab('build', 'lifts')];
-  for (const [id, m, s] of [['piste-blue', 'Ouvre la piste bleue pour attirer du monde', 'pistes'], ['food', G.food ? 'Le chalet d’altitude est à ta portée' : 'Une buvette rapporterait à chaque descente', 'services'], ['lift1', G.lifts[1] ? '' : 'Construis une remontée vers le sommet', 'lifts'], ['piste-red', 'Tu peux ouvrir la piste rouge', 'pistes'], ['piste-black', 'Tu peux ouvrir la piste noire', 'pistes'], ['shop', G.shop ? '' : 'Un shop augmenterait le panier à l’arrivée', 'services']])
-    if (m && can(id)) return [m, () => openTab('build', s)];
-  return null;
 }
 function refresh() {
-  $('money').textContent = euro(G.money); $('count').textContent = agents.length;
+  $('money').textContent = euro(G.money); $('count').textContent = num(Math.round(agents.reduce((s, a) => s + a.g, 0)));
+  $('stars').hidden = !G.stars; $('stars').textContent = '★ ' + G.stars; $('stars').title = 'Étoiles de station : revenus +' + G.stars * 25 + ' %';
+  const E = EVENTS[G.ev]; $('ev').hidden = !E; if (E && $('ev').textContent !== E.name) $('ev').textContent = E.name;
   const t = Math.round(G.temp) || 0;
   $('temp').textContent = (t > 0 ? '+' : '') + t + '°C ' + { sun: '☀', snow: '❄', cold: '❄', thaw: '☁' }[G.wx[0].k] + '\uFE0E'; $('temp').title = WX[G.wx[0].k].name;
   const m = Math.floor(G.hour % 1 * 6) * 10; $('time').textContent = 'J' + G.day + ' · ' + String(G.hour | 0).padStart(2, '0') + ':' + String(m).padStart(2, '0');
-  for (const [k, v, lim] of [['rep', G.rep, 30], ['snow', G.snow, 35]]) { $(k + 'T').textContent = Math.round(v) + '%'; $(k + 'U').style.width = v + '%'; $(k + 'M').classList.toggle('low', v < lim); }
-  $('gun').setAttribute('aria-pressed', G.gunOn); $('gunT').textContent = G.gunOn ? '−' + GUN_RUN + ' €/s' : 'Canons';
-  $('gun').setAttribute('aria-label', G.guns ? 'Canons à neige' : 'Acheter des canons à neige');
-  for (const s of [0, 1, 2]) $('sp' + s).setAttribute('aria-pressed', s === speed);
-  const a = tab ? null : advice(); $('tip').hidden = !a; tipGo = a && a[1]; if (a) $('tipT').textContent = a[0];
+  for (const [k, v, lim] of [['rep', G.rep, 30], ['snow', G.snow, 35], ['cond', G.cond, 35]]) { $(k + 'T').textContent = Math.round(v) + '%'; $(k + 'U').style.width = v + '%'; $(k + 'M').classList.toggle('low', v < lim); }
+  $('gun').setAttribute('aria-pressed', G.gunOn); $('gunT').textContent = G.gunOn ? '−' + dec(gunCost(G.lv.guns)) + ' €/s' : 'Canons';
+  $('gun').setAttribute('aria-label', G.lv.guns ? 'Canons à neige' : 'Acheter des canons à neige');
+  for (const s of [0, 1, 2, 3]) $('sp' + s).setAttribute('aria-pressed', s === speed);
+  $('tipT').textContent = missionText(); $('tipR').textContent = '+' + euro(G.mi.rw); $('tipU').style.width = clamp(missionP() / G.mi.goal * 100, 0, 100) + '%';
   renderPanel();
 }
+function missionGo() {                                   // toucher la mission ouvre l'endroit utile
+  const m = G.mi; if (m.type === 'level') openTab('build', INFRA[m.key].tab); else if (m.type === 'run') openTab('build', 'pistes'); else if (m.type === 'serve') openTab('build', 'services'); else openTab(m.type === 'day' ? 'meteo' : 'resort');
+}
 document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  wakeAudio(); const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.speed) { speed = +d.speed; refresh(); }
   else if (d.tab) openTab(tab === d.tab ? null : d.tab);
   else if (d.sub) { sub = d.sub; $('body').scrollTop = 0; refresh(); }
   else if (d.buy) buy(d.buy);
   else if (d.price) { G.price = +d.price; save(); refresh(); }
   else if ('close' in d) openTab(null);
-  else if ('reset' in d) { if (!resetArm) { resetArm = true; refresh(); } else { G = freshState(); night = 0; spawnAcc = 0; floats = []; parts = []; populate(); bgKey = ''; save(); speed = 1; openTab(null); toast('Nouvelle station, 5 000 € en caisse'); } }
+  else if ('gear' in d) { settings = !settings; arm = ''; $('body').scrollTop = 0; refresh(); }
+  else if ('snd' in d) { G.snd = !G.snd; wakeAudio(); save(); refresh(); sfx('buy'); }
+  else if ('skip' in d) { nextMission(); save(); refresh(); toast('Nouvelle mission : ' + missionText()); }
+  else if ('prestige' in d) { if (arm !== 'prestige') { arm = 'prestige'; refresh(); } else prestige(); }
+  else if ('reset' in d) { if (arm !== 'reset') { arm = 'reset'; refresh(); } else { const snd = G.snd; G = freshState(); G.snd = snd; restart(true); toast('Nouvelle station, 5 000 € en caisse'); } }
+  else if (b.id === 'ev') { if (G.ev) toast(EVENTS[G.ev].long); }
   else if (b.id === 'gun') toggleGun();
-  else if (b.id === 'tip' && tipGo) tipGo();
+  else if (b.id === 'tip') missionGo();
 });
 $('cv').addEventListener('click', () => tab && openTab(null));
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && tab) openTab(null);
   else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); speed = speed ? 0 : 1; refresh(); }
-  else if (e.key === '1' || e.key === '2') { speed = +e.key; refresh(); }
+  else if (e.key >= '1' && e.key <= '3') { speed = +e.key; refresh(); }
 });
 
 /* ============ 7. RENDU ============ */
 const cv = $('cv'), cx = cv.getContext('2d');
-const bg = document.createElement('canvas'), far = document.createElement('canvas');
+const bg = document.createElement('canvas'), far = document.createElement('canvas'), farN = document.createElement('canvas');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // V : cadre visible. x0/w/h = rectangle du monde, S = échelle des sprites, iT/iB/iL = place laissée au conseil et au panneau
-const V = { W: 390, H: 560, x0: 0, w: 390, h: 560, S: 1, dpr: 1, uMin: 0, iT: 34, iB: 0, iL: 0, tB: 0, tL: 0 };
+const V = { W: 390, H: 560, x0: 0, w: 390, h: 560, S: 1, dpr: 1, uMin: 0, iT: 44, iB: 0, iL: 0, tB: 0, tL: 0 };
 let bgKey = '', farKey = '', clock = 0, par = 0, parT = 0;
 const X = u => V.x0 + u * V.w, Y = v => V.iT + v * V.h;
 function layout() {
@@ -598,6 +777,14 @@ function drawFar() {                                     // deux chaînes lointa
       poly(c, 'rgba(70,120,170,.16)', p, b, [p[0] + stepX * .12, floor], [p[0] - stepX * .05, lerp(p[1], floor, .5)]);
     }); c.restore();
   });
+}
+function drawFarNight() { const c = sized(farN, V.W + 80, V.H * 2); c.drawImage(far, 0, 0, V.W + 80, V.H * 2); c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(13,24,62,.72)'; c.fillRect(0, 0, V.W + 80, V.H * 2); }
+function groomer(c, x, y, d, a) {                        // dameuse : cabine rouge, chenilles, fraise et phares
+  const S = V.S * 1.15; c.save(); c.translate(x, y); c.scale(S * d, S); c.rotate(-a);
+  const g = c.createLinearGradient(10, 0, 58, 0); g.addColorStop(0, 'rgba(255,240,180,.75)'); g.addColorStop(1, 'rgba(255,240,180,0)'); poly(c, g, [10, -9], [58, -24], [58, 7], [10, -4]);
+  c.fillStyle = '#1E293B'; c.beginPath(); c.roundRect(-11, -5.5, 21, 6.5, 3); c.fill(); c.fillStyle = '#64748B'; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(-7.5 + i * 5, -2.2, 1.5, 0, 7); c.fill(); }
+  c.fillStyle = '#E23D3D'; c.beginPath(); c.roundRect(-10, -10, 19, 5.5, 1.5); c.fill(); c.beginPath(); c.roundRect(-2, -17, 10, 8, 2); c.fill(); c.fillStyle = '#FDE68A'; c.fillRect(1.5, -15.5, 5.5, 4.5);
+  c.fillStyle = '#F59E0B'; c.fillRect(1, -19, 3, 2); c.fillStyle = '#CBD5E1'; poly(c, '#CBD5E1', [11, -8], [14, -7], [14, 1], [11, 1]); c.fillRect(-17, -2, 6, 3); c.restore();
 }
 function tree(c, x, y, s, snowy, d) {
   const h = 21 * s, w = 6.6 * s;
@@ -650,7 +837,7 @@ function drawBg() {
   c.beginPath(); c.moveTo(X(uA), Y(.865)); c.quadraticCurveTo(X(.2), Y(.845), X(.5), Y(.85)); c.quadraticCurveTo(X(.8), Y(.84), X(uB), Y(.862)); c.lineTo(X(uB), V.H); c.lineTo(X(uA), V.H); c.fill();
   // Pistes : tapis damé, balises de couleur ; tracé pointillé si fermée
   for (const k in PATH) {
-    const p = PATH[k], open = G.pistes[k]; c.lineCap = c.lineJoin = 'round';
+    const p = PATH[k], open = G.lv[k]; c.lineCap = c.lineJoin = 'round';
     c.beginPath(); p.forEach((q, i) => i ? c.lineTo(X(q[0]), Y(q[1])) : c.moveTo(X(q[0]), Y(q[1])));
     if (!open) { c.setLineDash([2 * S, 8 * S]); c.lineWidth = 2 * S; c.strokeStyle = 'rgba(71,111,158,.38)'; c.stroke(); c.setLineDash([]); continue; }
     c.lineWidth = 27 * S; c.strokeStyle = 'rgba(110,152,196,.38)'; c.stroke();
@@ -659,9 +846,12 @@ function drawBg() {
     c.lineWidth = .8 * S; c.strokeStyle = 'rgba(110,152,196,.35)';
     for (const o of [-6, 0, 6]) { c.beginPath(); for (let i = 0; i <= 90; i++) { const [x, y] = sidePt(p, i, o * S); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
   }
+  // Bosses et ornières quand les pistes s'abîment
+  for (const k in PATH) if (G.lv[k]) { const q = mulberry(k.length * 7), nb = clamp((90 - G.cond) / 90, 0, 1) * 46; c.lineWidth = 1.5 * S; c.strokeStyle = 'rgba(84,124,168,.6)'; c.beginPath();
+    for (let i = 0; i < nb; i++) { const [x, y] = sidePt(PATH[k], 3 + q() * 84 | 0, (q() - .5) * 18 * S), w = (2 + q() * 2.6) * S; c.moveTo(x - w, y); c.quadraticCurveTo(x, y - w * .9, x + w, y); } c.stroke(); }
   // Fonte
   for (const p of DECOR.patches) {
-    if ((p.k && !G.pistes[p.k]) || G.snow >= p.at) continue;
+    if ((p.k && !G.lv[p.k]) || G.snow >= p.at) continue;
     const k = clamp((p.at - G.snow) / 22, .25, 1), x = X(p.u), y = Y(p.v), w = p.w * S * k;
     c.fillStyle = 'rgba(148,120,92,.35)'; c.beginPath(); c.ellipse(x, y, w * 1.3, w * .55, .1, 0, 7); c.fill();
     c.fillStyle = p.rock ? '#6F7A88' : '#8A6A4C'; c.beginPath(); c.ellipse(x, y, w, w * .38, .1, 0, 7); c.fill();
@@ -669,7 +859,7 @@ function drawBg() {
   }
   const maxT = clamp(V.w / V.S / 390, .8, 2.3);
   for (const t of DECOR.trees) if (t.u > uA - .05 && t.u < uB + .05 && t.d * 2.3 < maxT * 1.5) tree(c, X(t.u), Y(t.v), t.s * S * (.72 + t.v * .5), clamp(sn * 1.3, 0, 1), t.d);
-  for (const k in PATH) if (G.pistes[k]) {
+  for (const k in PATH) if (G.lv[k]) {
     for (let i = 6; i < 88; i += 9) for (const o of [-12, 12]) { const [x, y] = sidePt(PATH[k], i, o * S); c.fillStyle = PISTES[k].color; c.fillRect(x - .9 * S, y - 7 * S, 1.8 * S, 7 * S); c.fillStyle = '#F59E0B'; c.fillRect(x - .9 * S, y - 7 * S, 1.8 * S, 2 * S); }
     const [x, y] = sidePt(PATH[k], k === 'black' ? 9 : 11, (k === 'green' || k === 'red' ? 21 : -21) * S);
     c.fillStyle = '#64748B'; c.fillRect(x - S, y - 10 * S, 2 * S, 12 * S); c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y - 14 * S, 7 * S, 0, 7); c.fill(); c.fillStyle = PISTES[k].color; c.beginPath(); c.arc(x, y - 14 * S, 5.3 * S, 0, 7); c.fill();
@@ -679,11 +869,11 @@ function drawBg() {
   [['Sommet', '2 400 m', .33, .082], ['Intermédiaire', '1 900 m', .645, .56]].forEach(([n, alt, u, v]) => [n, alt].forEach((t, i) => { const y = Y(v) + i * Math.max(12, 12 * S); c.lineWidth = 3.5; c.strokeStyle = 'rgba(255,255,255,.9)'; c.strokeText(t, X(u), y); c.fillStyle = '#36557A'; c.fillText(t, X(u), y); }));
   // Bâtiments
   house(c, X(.29), Y(.955), 27, 17, '#C98B52', { sign: 'FORFAITS', sc: '#0F172A', win: 2 });
-  if (G.shop) house(c, X(.095), Y(.945), G.shop > 1 ? 48 : 36, G.shop > 1 ? 27 : 20, '#B9703F', { sign: 'SKI SHOP', sc: '#C2272D', win: G.shop > 1 ? 4 : 2 }); else plot(c, .095, .945);
-  if (G.food) house(c, X(.875), Y(.945), 40, 22, '#A9683A', { sign: 'BUVETTE', sc: '#B45309', win: 3, chim: 1 }); else plot(c, .875, .945);
-  if (G.food > 1) house(c, X(.325), Y(.497), 36, 19, '#8F5530', { sign: 'CHALET', sc: '#B45309', win: 3, chim: 1 });
-  if (G.guns) for (const [u, v, d] of GUNS) { const x = X(u), y = Y(v); c.strokeStyle = '#475569'; c.lineWidth = 2 * S; c.beginPath(); c.moveTo(x - 5 * S, y); c.lineTo(x, y - 8 * S); c.lineTo(x + 5 * S, y); c.stroke(); c.save(); c.translate(x, y - 10 * S); c.scale(d, 1); c.rotate(-.35); c.fillStyle = '#F59E0B'; c.fillRect(-6 * S, -4 * S, 12 * S, 8 * S); c.fillStyle = '#1E293B'; c.fillRect(5 * S, -5 * S, 3 * S, 10 * S); c.restore(); }
-  LINES.forEach((L, l) => { if (G.lifts[l]) drawPylons(c, l); });
+  const sT = svcTier(G.lv.shop); if (sT) house(c, X(.095), Y(.945), sT > 1 ? 48 : 36, sT > 1 ? 27 : 20, '#B9703F', { sign: 'SKI SHOP', sc: '#C2272D', win: sT > 1 ? 4 : 2 }); else plot(c, .095, .945);
+  if (G.lv.food) house(c, X(.875), Y(.945), 40, 22, '#A9683A', { sign: 'BUVETTE', sc: '#B45309', win: 3, chim: 1 }); else plot(c, .875, .945);
+  if (G.lv.food >= TIER2) house(c, X(.325), Y(.497), 36, 19, '#8F5530', { sign: 'CHALET', sc: '#B45309', win: 3, chim: 1 });
+  if (G.lv.guns) for (const [u, v, d] of GUNS) { const x = X(u), y = Y(v); c.strokeStyle = '#475569'; c.lineWidth = 2 * S; c.beginPath(); c.moveTo(x - 5 * S, y); c.lineTo(x, y - 8 * S); c.lineTo(x + 5 * S, y); c.stroke(); c.save(); c.translate(x, y - 10 * S); c.scale(d, 1); c.rotate(-.35); c.fillStyle = '#F59E0B'; c.fillRect(-6 * S, -4 * S, 12 * S, 8 * S); c.fillStyle = '#1E293B'; c.fillRect(5 * S, -5 * S, 3 * S, 10 * S); c.restore(); }
+  LINES.forEach((L, l) => { if (tier(l)) drawPylons(c, l); });
   // Talus de premier plan
   c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(0, V.H); c.lineTo(0, Y(.988)); c.quadraticCurveTo(V.W * .3, Y(.972), V.W * .55, Y(.99)); c.quadraticCurveTo(V.W * .8, Y(1.004), V.W, Y(.984)); c.lineTo(V.W, V.H); c.fill();
 }
@@ -693,7 +883,7 @@ function sidePt(p, i, o) { const a = p[Math.max(0, i - 1)], b = p[Math.min(90, i
 function liftPt(l, t) { const L = LINES[l]; return [X(lerp(L.a[0], L.b[0], t)), Y(lerp(L.a[1], L.b[1], t))]; }
 const GAP = 13;                                          // écart entre câble montant et descendant
 function drawPylons(c, l) {
-  const S = V.S, lv = G.lifts[l], h = LIFT_TYPES[lv].h * S, col = lv === 1 ? '#64748B' : '#475569';
+  const S = V.S, lv = tier(l), h = LIFT_TYPES[lv].h * S, col = lv === 1 ? '#64748B' : '#475569';
   for (const t of [.22, .48, .74]) { const [x, y] = liftPt(l, t), m = x + GAP * S / 2;
     c.fillStyle = 'rgba(71,111,158,.25)'; c.beginPath(); c.ellipse(m + 3 * S, y, 6 * S, 2 * S, 0, 0, 7); c.fill();
     c.fillStyle = col; c.fillRect(m - 1.3 * S, y - h - 2 * S, 2.6 * S, h + 2 * S); c.fillRect(x - 3 * S, y - h - 2 * S, (GAP + 6) * S, 2.4 * S); }
@@ -715,7 +905,7 @@ function skier(c, x, y, a, o = {}) {                     // ~14 px de haut à l'
   c.restore();
 }
 function drawLift(c, l) {
-  const T = LIFT_TYPES[G.lifts[l]]; if (!T) return; const S = V.S, lv = G.lifts[l], h = T.h * S, [ax, ay] = liftPt(l, 0), [bx, by] = liftPt(l, 1);
+  const T = SP[l]; if (!T) return; const S = V.S, lv = tier(l), h = T.h * S, [ax, ay] = liftPt(l, 0), [bx, by] = liftPt(l, 1);
   c.strokeStyle = '#334155'; c.lineWidth = 1.1 * S; c.beginPath(); c.moveTo(ax, ay - h); c.lineTo(bx, by - h); c.moveTo(ax + GAP * S, ay - h); c.lineTo(bx + GAP * S, by - h); c.stroke();
   const f = (lifts[l].clock % T.every) / T.dur, st = T.every / T.dur;
   for (let t = f; t < 1; t += st) for (const up of [1, 0]) {
@@ -759,6 +949,8 @@ function drawAgent(c, a) {
     c.strokeStyle = '#fff'; c.lineWidth = 1.1 * S; c.beginPath(); c.moveTo(x - 3 * S, by - 2 * S); c.lineTo(x - S, by - .8 * S); c.moveTo(x + 3 * S, by - 2 * S); c.lineTo(x + S, by - .8 * S); c.moveTo(x - 2 * S, by + 2.5 * S); c.quadraticCurveTo(x, by, x + 2 * S, by + 2.5 * S); c.stroke();
   }
 }
+const STARS = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random() ** 1.4 * .42, r: rnd(.6, 1.7), p: rnd(6.28) }));
+const DARK = [11, 18, 48, 38, 58, 112];
 const FLAKES = Array.from({ length: 150 }, () => ({ x: Math.random(), y: Math.random(), z: rnd(.4, 1), p: rnd(6.28) }));
 let flakeN = 0;
 const SKY = { sun: ['#BAE6FD', '#E0F2FE'], snow: ['#B9D2E4', '#E6F0F7'], cold: ['#A5D8FA', '#E8F6FF'], thaw: ['#BFE0F0', '#FBEFD9'] }, sky = [186, 230, 253, 224, 242, 254];
@@ -766,25 +958,36 @@ const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 function draw(dt) {                                      // dt en secondes réelles
   const run = speed ? dt : 0; clock += run;
   if (V.iB !== V.tB || V.iL !== V.tL) { for (const [i, t] of [['iB', 'tB'], ['iL', 'tL']]) { V[i] = lerp(V[i], V[t], 1 - Math.exp(-dt * 16)); if (Math.abs(V[i] - V[t]) < 1) V[i] = V[t]; } layout(); }
-  const fk = V.W + 'x' + V.H + V.dpr; if (fk !== farKey) { farKey = fk; drawFar(); }
-  const bk = [fk, V.iB, V.iL, G.snow / 2 | 0, G.food, G.shop, G.guns, G.lifts, Object.values(G.pistes)].join(); if (bk !== bgKey) { bgKey = bk; drawBg(); }
+  const fk = V.W + 'x' + V.H + V.dpr; if (fk !== farKey) { farKey = fk; drawFar(); drawFarNight(); }
+  const bk = [fk, V.iB, V.iL, G.snow / 2 | 0, G.cond / 8 | 0, tier(0), tier(1), svcTier(G.lv.food), svcTier(G.lv.shop), G.lv.guns > 0, Object.keys(PISTES).map(k => G.lv[k] > 0)].join(); if (bk !== bgKey) { bgKey = bk; drawBg(); }
   const c = cx, w = G.wx[0].k, tgt = [...rgb(SKY[w][0]), ...rgb(SKY[w][1])];
   tgt.forEach((v, i) => sky[i] += (v - sky[i]) * Math.min(1, dt * .8));
   c.setTransform(V.dpr, 0, 0, V.dpr, 0, 0);
-  const g = c.createLinearGradient(0, 0, 0, V.H * .6), q = i => `rgb(${sky.slice(i, i + 3).map(Math.round)})`; g.addColorStop(0, q(0)); g.addColorStop(1, q(3)); c.fillStyle = g; c.fillRect(0, 0, V.W, V.H);
+  const nf = nightF(), g = c.createLinearGradient(0, 0, 0, V.H * .6), q = i => `rgb(${[0, 1, 2].map(j => Math.round(lerp(sky[i + j], DARK[i + j], nf)))})`; g.addColorStop(0, q(0)); g.addColorStop(1, q(3)); c.fillStyle = g; c.fillRect(0, 0, V.W, V.H);
   // Soleil, sur une course lente d'est en ouest
-  const k = (G.hour - OPEN) / 10, sx = V.iL + (V.W - V.iL) * (.1 + k * .8), sy = Y(.16 - Math.sin(k * 3.14) * .07), sr = 17 * V.S;
-  c.globalAlpha = w === 'snow' ? .25 : 1; const sg = c.createRadialGradient(sx, sy, sr * .6, sx, sy, sr * 4); sg.addColorStop(0, 'rgba(255,244,200,.85)'); sg.addColorStop(1, 'rgba(255,244,200,0)'); c.fillStyle = sg; c.fillRect(sx - sr * 4, sy - sr * 4, sr * 8, sr * 8); c.fillStyle = '#FFF3C4'; c.beginPath(); c.arc(sx, sy, sr, 0, 7); c.fill(); c.globalAlpha = 1;
+  const k = (G.hour - OPEN) / DAY_H, sx = V.iL + (V.W - V.iL) * (.1 + k * .8), sy = Y(.16 - Math.sin(k * 3.14) * .07), sr = 17 * V.S;
+  c.globalAlpha = (w === 'snow' ? .25 : 1) * (1 - nf); const sg = c.createRadialGradient(sx, sy, sr * .6, sx, sy, sr * 4); sg.addColorStop(0, 'rgba(255,244,200,.85)'); sg.addColorStop(1, 'rgba(255,244,200,0)'); c.fillStyle = sg; c.fillRect(sx - sr * 4, sy - sr * 4, sr * 8, sr * 8); c.fillStyle = '#FFF3C4'; c.beginPath(); c.arc(sx, sy, sr, 0, 7); c.fill(); c.globalAlpha = 1;
+  if (nf) {                                              // étoiles et croissant de lune
+    c.fillStyle = '#F8FAFC'; for (const s of STARS) { c.globalAlpha = nf * (calm ? .8 : .6 + .4 * Math.sin(clock * 3 + s.p)); c.beginPath(); c.arc(s.x * V.W, s.y * V.H, s.r, 0, 7); c.fill(); }
+    c.globalAlpha = nf; const mx = V.iL + (V.W - V.iL) * .88, my = Y(.03); c.fillStyle = '#FEF3C7'; c.beginPath(); c.arc(mx, my, 13 * V.S, .9, 5.1); c.quadraticCurveTo(mx - 7 * V.S, my - 1 * V.S, mx + 13 * V.S * Math.cos(.9), my + 13 * V.S * Math.sin(.9)); c.fill(); c.globalAlpha = 1;
+  }
   // Parallaxe : pointeur + lente dérive
   par += (parT + (calm ? 0 : Math.sin(clock * .12) * .5) - par) * Math.min(1, dt * 3);
-  for (const n of [0, 1]) c.drawImage(far, 0, n * V.H * V.dpr, far.width, V.H * V.dpr, -40 - par * (n ? 20 : 9), 0, V.W + 80, V.H);
+  for (const n of [0, 1]) for (const im of nf ? [far, farN] : [far]) { c.globalAlpha = im === farN ? nf : 1; c.drawImage(im, 0, n * V.H * V.dpr, far.width, V.H * V.dpr, -40 - par * (n ? 20 : 9), 0, V.W + 80, V.H); }
+  c.globalAlpha = 1 - nf * .85;
   for (let i = 0; i < 4; i++) { const span = V.W + 180, x = ((i * span / 4 + clock * (3 + i)) % span) - 90, y = Y(.06 + (i * 37 % 20) / 100), s = V.S * (.8 + i % 2 * .4); c.fillStyle = w === 'snow' ? 'rgba(226,236,244,.95)' : 'rgba(255,255,255,.8)'; c.beginPath(); c.ellipse(x, y, 34 * s, 7 * s, 0, 0, 7); c.ellipse(x - 9 * s, y - 6 * s, 13 * s, 9 * s, 0, 0, 7); c.ellipse(x + 10 * s, y - 4 * s, 11 * s, 7 * s, 0, 0, 7); c.fill(); }
-  c.drawImage(bg, 0, 0, V.W, V.H);
+  c.globalAlpha = 1; c.drawImage(bg, 0, 0, V.W, V.H);
   drawLift(c, 1); drawLift(c, 0);
   agents.forEach(a => drawAgent(c, a));
+  if (nf) {                                              // la montagne s'assombrit, les fenêtres et la dameuse restent
+    c.beginPath(); curve(c, RIDGE); c.lineTo(X(2.6), V.H); c.lineTo(X(-1.6), V.H); c.closePath(); c.globalCompositeOperation = 'multiply'; c.fillStyle = `rgba(62,80,134,${nf})`; c.fill(); c.globalCompositeOperation = 'source-over';
+    c.globalAlpha = nf; for (const [u, v, on] of [[.29, .93, 1], [.095, .92, G.lv.shop], [.875, .92, G.lv.food], [.325, .475, G.lv.food >= TIER2]]) if (on) { const x = X(u), y = Y(v), R = 34 * V.S, l = c.createRadialGradient(x, y, 0, x, y, R); l.addColorStop(0, 'rgba(253,214,120,.75)'); l.addColorStop(1, 'rgba(253,214,120,0)'); c.fillStyle = l; c.fillRect(x - R, y - R, R * 2, R * 2); }
+    if (G.lv.groom) for (const k in PATH) if (G.lv[k]) { const t = 1 - groomT(), a = along(PATH[k], t), b = along(PATH[k], Math.max(0, t - .02)), z = along(PATH[k], Math.min(1, t + .02)), dx = X(b[0]) - X(z[0]), dy = Y(z[1]) - Y(b[1]); groomer(c, X(a[0]), Y(a[1]), dx < 0 ? -1 : 1, clamp(Math.atan2(dy, Math.abs(dx)), 0, .6)); }
+    c.globalAlpha = 1;
+  }
   // Fumée, canons, particules
   if (run && !calm) {
-    if (G.food && Math.random() < run * 4) for (const [u, v] of G.food > 1 ? [[.904, .872], [.351, .433]] : [[.904, .872]]) parts.push({ x: X(u), y: Y(v), vx: rnd(2, 7), vy: rnd(-14, -8), life: 1.8, r: 2.5, smoke: 1 });
+    if (G.lv.food && Math.random() < run * 4) for (const [u, v] of G.lv.food >= TIER2 ? [[.904, .872], [.351, .433]] : [[.904, .872]]) parts.push({ x: X(u), y: Y(v), vx: rnd(2, 7), vy: rnd(-14, -8), life: 1.8, r: 2.5, smoke: 1 });
     if (G.gunOn) for (const [u, v, d] of GUNS) if (parts.length < 380) for (let i = 0; i < 2; i++) parts.push({ x: X(u) + d * 8 * V.S, y: Y(v) - 13 * V.S, vx: d * rnd(35, 85), vy: rnd(-58, -18), life: rnd(.7, 1.3), r: rnd(1.2, 2.8), gun: 1 });
   }
   for (const p of parts) {
@@ -800,8 +1003,7 @@ function draw(dt) {                                      // dt en secondes réel
   c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.font = `800 ${Math.max(13, 13 * V.S)}px system-ui,sans-serif`;
   for (const f of floats) { f.t += run / 1.5; const x = clamp(X(f.u), 24, V.W - 24), y = Y(f.v) - f.t * 30 * V.S; c.globalAlpha = clamp((1 - f.t) * 2.5, 0, 1); c.lineWidth = 3.5; c.strokeStyle = '#0F172A'; c.strokeText(f.s, x, y); c.fillStyle = f.c === '#F59E0B' ? '#FCD34D' : f.c; c.fillText(f.s, x, y); }
   c.globalAlpha = 1; floats = floats.filter(f => f.t < 1);
-  if (G.hour > 16) { c.fillStyle = `rgba(234,110,50,${clamp((G.hour - 16) / 2, 0, 1) * .17})`; c.fillRect(0, 0, V.W, V.H); }
-  if (night > 0) { const a = clamp((1 - Math.abs(night - 1)) * 1.8, 0, 1); c.fillStyle = `rgba(15,23,42,${a * .94})`; c.fillRect(0, 0, V.W, V.H); c.globalAlpha = a; c.fillStyle = '#F8FAFC'; c.font = '800 34px system-ui,sans-serif'; c.fillText('Jour ' + (night > 1 ? G.day + 1 : G.day), V.iL + (V.W - V.iL) / 2, V.h * .45); c.globalAlpha = 1; }
+  if (G.hour > 17.5) { c.fillStyle = `rgba(234,110,50,${clamp((G.hour - 17.5) / 2.5, 0, 1) * .17 * (1 - nf)})`; c.fillRect(0, 0, V.W, V.H); }
 }
 
 /* ============ 8. BOUCLE ============ */
@@ -818,7 +1020,7 @@ addEventListener('pointermove', e => { parT = e.clientX / innerWidth * 2 - 1; },
 addEventListener('pagehide', save);
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 const stageRO = new ResizeObserver(measure); stageRO.observe($('stage'));
-const resumed = load(); measure(); populate(); refresh();
+const resumed = load(); recalc(); measure(); populate(); refresh();
 if (resumed) toast('Partie reprise au jour ' + G.day);
 requestAnimationFrame(t => { last = t; frame(t); });
 </script>
