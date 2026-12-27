@@ -20,11 +20,11 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);m
 header{background:var(--glass);padding:calc(6px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;z-index:3}
 .cash{display:flex;align-items:baseline;gap:8px;overflow:hidden}
 #stars{font-size:15px;font-weight:800;color:#FDE68A;white-space:nowrap}
-#money{font-size:23px;font-weight:800;line-height:1.1;color:#FCD34D;font-variant-numeric:tabular-nums;white-space:nowrap}
+#money{flex-shrink:0;font-size:22px;font-weight:800;line-height:1.1;color:#FCD34D;font-variant-numeric:tabular-nums;white-space:nowrap}
 .info{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:26px;font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .info span{display:inline-flex;gap:5px;align-items:center}.info svg{width:16px;height:16px;color:var(--ice)}
 #temp{color:#FCD34D}
-.speed{display:flex;gap:4px}
+.speed{display:flex;gap:4px;flex-shrink:0}.speed button{flex-shrink:0}
 #ev{margin-left:auto;height:26px;padding:0 10px;border-radius:9px;background:rgba(245,158,11,.22);color:#FDE68A;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative}
 #ev[hidden],#stars[hidden],#bilan[hidden]{display:none}
 .speed button{width:44px;height:42px;border-radius:12px;font-weight:800;display:grid;place-items:center;background:rgba(186,230,253,.1)}
@@ -39,10 +39,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #tip.win{background:#15803D}
 #bilan{position:absolute;top:66px;left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),300px);background:rgba(15,23,42,.92);border:1px solid var(--line);border-radius:18px;padding:12px 16px;z-index:5;pointer-events:none}
 #bilan h2{margin:0 0 4px;font-size:18px}#bilan .kv{padding:5px 0}#bilan .net{font-size:18px;font-weight:800;color:#6EE7A8}#bilan .net.neg{color:#FCA5A5}#bilan p{margin:6px 0 0;color:#FCD34D;font-weight:700;font-size:14px}
-#toast{position:absolute;left:50%;top:64px;transform:translate(-50%,-12px);opacity:0;transition:.25s;background:#F8FAFC;color:var(--night);font-weight:700;font-size:14px;padding:9px 15px;border-radius:12px;pointer-events:none;max-width:calc(100% - 24px);width:max-content;text-align:center;z-index:4}
+#toast{position:absolute;left:50%;top:60px;transform:translate(-50%,-12px);opacity:0;transition:.25s;background:#F8FAFC;color:var(--night);font-weight:700;font-size:13px;padding:6px 12px;border-radius:10px;pointer-events:none;max-width:calc(100% - 24px);width:max-content;text-align:center;line-height:1.25;z-index:4}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
-#panel{position:absolute;left:0;right:0;bottom:0;height:min(48%,320px);background:rgba(15,23,42,.94);border-radius:18px 18px 0 0;display:flex;flex-direction:column;z-index:2;animation:up .2s ease-out}
+#panel{position:absolute;left:0;right:0;bottom:0;height:clamp(252px,48%,330px);background:rgba(15,23,42,.94);border-radius:18px 18px 0 0;display:flex;flex-direction:column;z-index:2;animation:up .2s ease-out}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
 .ph{display:flex;align-items:center;gap:6px;padding:8px 8px 4px 12px}
 .ph h2{font-size:17px;margin:0;flex:1}
@@ -50,14 +50,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .seg button{flex:1 1 auto;padding:0 4px;height:44px;border-radius:12px;font-weight:700;font-size:14px;color:var(--mut)}
 .seg button[aria-pressed=true]{background:rgba(186,230,253,.16);color:var(--ink)}
 .x{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mut)}
-#body{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;padding:0 12px 32px;scrollbar-width:thin}
+#body{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;padding:0 12px 44px;scroll-padding-bottom:24px;scrollbar-width:thin}
 .row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(186,230,253,.14);color:var(--ice)}
 .row b{display:block;font-size:15px}.row b span{color:#FCD34D;font-size:13px;margin-left:6px;white-space:nowrap}.row small{display:block;font-size:13px;color:var(--mut);line-height:1.3}
 .buy small{color:inherit!important;font-weight:700;opacity:.8}
-.star{background:rgba(245,158,11,.14);border-radius:14px;padding:11px 12px;margin:6px 0 8px;font-size:14px}.star b{display:block;font-size:16px;color:#FDE68A}.star i{display:block;height:7px;border-radius:4px;background:rgba(186,230,253,.18);margin-top:8px;overflow:hidden}.star u{display:block;height:100%;background:var(--amber)}
-.star .buy{width:100%;margin-top:10px}
+.star{background:rgba(245,158,11,.14);border-radius:14px;padding:11px 12px;margin:6px 0 16px;font-size:14px;line-height:1.3}.star b{display:block;font-size:16px;color:#FDE68A}.star i{display:block;height:7px;border-radius:4px;background:rgba(186,230,253,.18);margin-top:8px;overflow:hidden}.star u{display:block;height:100%;background:var(--amber)}
+.star .buy{white-space:normal;line-height:1.2;padding-block:6px;width:100%;margin-top:10px}
 .buy{min-width:88px;min-height:44px;padding:0 12px;border-radius:12px;background:var(--amber);color:#1c1303;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .buy:disabled{background:rgba(186,230,253,.1);color:var(--mut);cursor:default}
 .ok{color:#6EE7A8;font-weight:700;font-size:14px;padding:0 6px;text-align:right}
@@ -194,7 +194,7 @@ const EVENTS = {
   cold:    { name: 'Grand froid ×2',  long: 'Grand froid : chalet et shop rapportent ×2', w: 2, wx: ['cold', -15] },
   race:    { name: 'Compétition',     long: 'Compétition alpine : la réputation grimpe vite', w: 2 },
   thaw:    { name: 'Redoux intense',  long: 'Redoux intense : la neige fond deux fois plus vite', w: 1.5, wx: ['thaw', 11] },
-  powder:  { name: 'Poudreuse ×1,3',  long: 'Poudreuse fraîche : neige toute la journée, affluence ×1,3', w: 2, wx: ['snow', -6] },
+  powder:  { name: 'Poudreuse ×1,3',  long: 'Poudreuse : neige et affluence ×1,3', w: 2, wx: ['snow', -6] },
   vip:     { name: 'Clients VIP',     long: 'Clients VIP : forfaits ×1,5', w: 1.5 } };
 const STAR_STEP = 25000, STAR_BONUS = .25;               // revenus de saison pour 1 étoile (puis ×4 pour 2, ×9 pour 3...)
 const SPAWN_MAX = 1.5;                                   // au-delà, un personnage représente un groupe
@@ -217,10 +217,11 @@ const dec = n => n.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
 function num(n) {                                        // 12 345 puis 1,23 M, 4,56 Md...
   const a = Math.abs(n); if (a < 1e6) return Math.floor(n).toLocaleString('fr-FR');
   const u = a < 1e9 ? [1e6, 'M'] : a < 1e12 ? [1e9, 'Md'] : a < 1e15 ? [1e12, 'Bn'] : [10 ** Math.floor(Math.log10(a)), 'e' + Math.floor(Math.log10(a))];
-  return (Math.floor(n / u[0] * 100) / 100).toLocaleString('fr-FR') + ' ' + u[1];
+  const q = n / u[0], k = Math.abs(q) >= 100 ? 1 : Math.abs(q) >= 10 ? 10 : 100;   // trois chiffres significatifs
+  return (Math.floor(q * k) / k).toLocaleString('fr-FR') + ' ' + u[1];
 }
 const short = n => Math.abs(n) < 1e4 ? num(n) : Math.abs(n) < 1e6 ? dec(Math.round(n / 1e3)) + ' k' : dec(n / (Math.abs(n) < 1e9 ? 1e6 : 1e9)) + (Math.abs(n) < 1e9 ? ' M' : ' Md');
-const euro = n => { const t = num(n); return t + (/[a-z]/i.test(t) && !/e/.test(t) ? '€' : ' €'); };
+const euro = n => { if (Math.abs(n) >= 1e5 && Math.abs(n) < 1e6) return Math.trunc(n / 1e3) + ' k€'; const t = num(n); return t + (/[a-z]/i.test(t) && !/e/.test(t) ? '€' : ' €'); };
 const nice = n => { const p = 10 ** Math.max(0, Math.floor(Math.log10(Math.max(1, n))) - 1); return Math.round(n / p) * p; };
 const newDayStats = () => ({ pass: 0, food: 0, shop: 0, bonus: 0, guns: 0, inv: 0, visitors: 0 });
 function freshState() {
@@ -657,9 +658,10 @@ function renderPanel() {
     s = [tab, G.price, forfait(), arm, G.lv.lift1 > 0, g, G.stars, G.mi.n, G.mi.type].join();
     head = `<h2>Station, saison ${G.season}</h2><button class="x" id="gear" data-gear aria-label="Réglages et son">${ico('gear')}</button>${closeB}`;
     const base = forfait() / PRICES[G.price].m;
-    body = `<div class="lbl">Prix du forfait</div><div class="pick">${PRICES.map((p, i) => `<button id="p-${i}" data-price="${i}" aria-pressed="${i === G.price}">${p.n}<br>${euro(Math.round(base * p.m))}<small>${['Affluence +25 %', 'Affluence stable', 'Affluence −25 %'][i]}</small></button>`).join('')}</div>
-    <div class="star"><b>Nouvelle saison</b>${g ? `Repars de zéro avec ${g} ${g > 1 ? 'étoiles' : 'étoile'} de plus : +${g * 25} % sur tous les revenus, pour toujours.` : `Disponible à ${euro(STAR_STEP)} de revenus cumulés. Chaque étoile donne +25 % sur tous les revenus.`}<i><u id="l-bar"></u></i><small id="l-next"></small>
-    ${g ? `<button class="buy" id="prestige" data-prestige>${arm === 'prestige' ? 'Confirmer : argent et bâtiments remis à zéro' : 'Lancer la saison ' + (G.season + 1)}</button>` : ''}</div>
+    const price = `<div class="lbl">Prix du forfait</div><div class="pick">${PRICES.map((p, i) => `<button id="p-${i}" data-price="${i}" aria-pressed="${i === G.price}">${p.n}<br>${euro(Math.round(base * p.m))}<small>${['Affluence +25 %', 'Affluence stable', 'Affluence −25 %'][i]}</small></button>`).join('')}</div>`,
+      star = `<div class="star"><b>Nouvelle saison</b>${g ? `Repars de zéro avec ${g} ${g > 1 ? 'étoiles' : 'étoile'} de plus : +${g * 25} % sur tous les revenus, pour toujours.` : `Disponible à ${euro(STAR_STEP)} de revenus cumulés. Chaque étoile donne +25 % sur tous les revenus.`}<i><u id="l-bar"></u></i><small id="l-next"></small>
+    ${g ? `<button class="buy" id="prestige" data-prestige>${arm === 'prestige' ? 'Confirmer : argent et bâtiments remis à zéro' : 'Lancer la saison ' + (G.season + 1)}</button>` : ''}</div>`;
+    body = `${g ? star + price : price + star}
     ${kv('Bonus des étoiles', 'st')}${kv('Affluence prévue', 'dem')}${kv('File du bas', 'q0')}${G.lv.lift1 ? kv('File du sommet', 'q1') : ''}${kv('Réputation', 'rep')}${kv('Revenus de la saison', 'tot')}
     <button class="ghost" id="skip" data-skip>Changer de mission</button>
     <div class="kv" style="border:0;margin-top:6px"><span>Sauvegarde</span><b>Automatique</b></div>`;
@@ -695,7 +697,7 @@ function renderPanel() {
 }
 function refresh() {
   $('money').textContent = euro(G.money); $('count').textContent = num(Math.round(agents.reduce((s, a) => s + a.g, 0)));
-  $('stars').hidden = !G.stars; $('stars').textContent = '★ ' + G.stars; $('stars').title = 'Étoiles de station : revenus +' + G.stars * 25 + ' %';
+  $('stars').hidden = !G.stars; $('stars').textContent = '★ ' + (G.stars < 1e4 ? G.stars : short(G.stars)); $('stars').title = 'Étoiles de station : revenus +' + G.stars * 25 + ' %';
   const E = EVENTS[G.ev]; $('ev').hidden = !E; if (E && $('ev').textContent !== E.name) $('ev').textContent = E.name;
   const t = Math.round(G.temp) || 0;
   $('temp').textContent = (t > 0 ? '+' : '') + t + '°C ' + { sun: '☀', snow: '❄', cold: '❄', thaw: '☁' }[G.wx[0].k] + '\uFE0E'; $('temp').title = WX[G.wx[0].k].name;
@@ -866,7 +868,7 @@ function drawBg() {
   }
   // Noms des paliers
   c.font = `700 ${Math.max(11, 10.5 * S)}px system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-  [['Sommet', '2 400 m', .33, .082], ['Intermédiaire', '1 900 m', .645, .56]].forEach(([n, alt, u, v]) => [n, alt].forEach((t, i) => { const y = Y(v) + i * Math.max(12, 12 * S); c.lineWidth = 3.5; c.strokeStyle = 'rgba(255,255,255,.9)'; c.strokeText(t, X(u), y); c.fillStyle = '#36557A'; c.fillText(t, X(u), y); }));
+  [...(V.h > 250 ? [['Sommet', '2 400 m', .27 - 42 * Math.max(1, S) / V.w, .205]] : []), ['Intermédiaire', '1 900 m', .645, .56]].forEach(([n, alt, u, v]) => [n, alt].forEach((t, i) => { const y = Math.max(118, Y(v)) + i * Math.max(12, 12 * S); c.lineWidth = 3.5; c.strokeStyle = 'rgba(255,255,255,.9)'; c.strokeText(t, X(u), y); c.fillStyle = '#36557A'; c.fillText(t, X(u), y); }));
   // Bâtiments
   house(c, X(.29), Y(.955), 27, 17, '#C98B52', { sign: 'FORFAITS', sc: '#0F172A', win: 2 });
   const sT = svcTier(G.lv.shop); if (sT) house(c, X(.095), Y(.945), sT > 1 ? 48 : 36, sT > 1 ? 27 : 20, '#B9703F', { sign: 'SKI SHOP', sc: '#C2272D', win: sT > 1 ? 4 : 2 }); else plot(c, .095, .945);
